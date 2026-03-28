@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convertix - Guia Interactiva + Simulador</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#0a0a0b;--bg2:#111113;--bg3:#18181b;--bg4:#222;--border:#27272a;--border2:#333;--text:#fafafa;--text2:#a1a1aa;--text3:#52525b;--accent:#6366f1;--accent2:#818cf8;--accent-bg:rgba(99,102,241,0.12);--green:#22c55e;--green2:#16a34a;--green-bg:rgba(34,197,94,0.1);--teal:#2dd4bf;--orange:#f59e0b;--red:#ef4444;--purple:#a78bfa;}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+a{color:var(--accent2);text-decoration:none;}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,11,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 40px;height:60px;display:flex;align-items:center;justify-content:space-between;transition:transform .3s;}
+.nav-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;cursor:pointer;}
+.nav-brand .logo{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),#a78bfa);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.nav-brand .logo svg{width:16px;height:16px;fill:#fff;}
+.nav-links{display:flex;gap:6px;align-items:center;}
+.nav-link{padding:7px 14px;font-size:13px;color:var(--text2);border-radius:6px;cursor:pointer;transition:.15s;font-weight:500;}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,.05);}
+.nav-link.active{color:var(--accent2);background:var(--accent-bg);}
+.nav-cta{padding:8px 18px;font-size:13px;font-weight:600;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;transition:.2s;font-family:inherit;}
+.nav-cta:hover{background:var(--accent2);transform:translateY(-1px);}
+.phase{display:none;min-height:100vh;padding-top:60px;}.phase.active{display:block;}
+.btn{padding:12px 28px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;border:none;transition:.2s;display:inline-flex;align-items:center;gap:8px;font-family:inherit;text-decoration:none;}
+.btn-p{background:var(--accent);color:#fff;}.btn-p:hover{background:var(--accent2);box-shadow:0 4px 20px rgba(99,102,241,.3);transform:translateY(-2px);}
+.btn-s{background:transparent;color:var(--text2);border:1px solid var(--border);}.btn-s:hover{color:#fff;border-color:var(--text3);}
+.btn-g{background:var(--green);color:#fff;}.btn-g:hover{background:var(--green2);box-shadow:0 4px 20px rgba(34,197,94,.3);transform:translateY(-2px);}
+.btn-lg{padding:16px 40px;font-size:17px;border-radius:12px;}
+.btn-sm{padding:8px 18px;font-size:13px;border-radius:8px;}
+.section{max-width:1100px;margin:0 auto;padding:80px 40px;}
+.section-badge{display:inline-block;padding:5px 14px;border-radius:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;}
+.badge-blue{background:var(--accent-bg);color:var(--accent2);}.badge-green{background:var(--green-bg);color:var(--green);}.badge-orange{background:rgba(245,158,11,.1);color:var(--orange);}.badge-red{background:rgba(239,68,68,.1);color:var(--red);}.badge-purple{background:rgba(167,139,250,.1);color:var(--purple);}
+.section h2{font-size:36px;font-weight:800;margin-bottom:10px;line-height:1.2;}
+.section>p{font-size:16px;color:var(--text2);line-height:1.7;max-width:700px;margin-bottom:32px;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:28px;transition:.25s;}
+.card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.3);}
+.grid{display:grid;gap:16px;}.grid-2{grid-template-columns:repeat(2,1fr);}.grid-3{grid-template-columns:repeat(3,1fr);}.grid-4{grid-template-columns:repeat(4,1fr);}
+.info-box{border-radius:10px;padding:16px 20px;font-size:14px;line-height:1.6;margin:16px 0;display:flex;gap:12px;}
+.info-box .ib-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
+.info-blue{background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.15);color:var(--accent2);}
+.info-green{background:var(--green-bg);border:1px solid rgba(34,197,94,.15);color:var(--green);}
+.info-orange{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.15);color:var(--orange);}
+.info-red{background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.15);color:var(--red);}
+.comp-table{width:100%;border-collapse:collapse;margin:24px 0;}
+.comp-table th{padding:12px 16px;text-align:left;font-size:13px;font-weight:700;border-bottom:2px solid var(--border);}
+.comp-table td{padding:12px 16px;font-size:14px;border-bottom:1px solid var(--border);}
+.comp-table td:first-child{color:var(--text2);}.bad{color:var(--red);}.good{color:var(--green);font-weight:600;}
+.demo-box{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:24px 0;}
+.demo-header{background:var(--bg3);padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
+.demo-header .dd{width:10px;height:10px;border-radius:50%;}.dd.r{background:#ef4444;}.dd.y{background:#f59e0b;}.dd.g{background:#22c55e;}
+.demo-header span{font-size:12px;color:var(--text3);margin-left:8px;}
+.demo-body{padding:24px;}
+.tgl{width:40px;height:22px;background:var(--border);border-radius:11px;position:relative;cursor:pointer;transition:.3s;}
+.tgl.on{background:var(--green);}.tgl .tk{width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:.3s;}.tgl.on .tk{left:20px;}
+.step-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;gap:16px;align-items:flex-start;transition:.3s;cursor:pointer;}
+.step-card:hover{border-color:var(--accent);}
+.step-card.expanded{border-color:var(--accent);box-shadow:0 4px 20px rgba(99,102,241,.1);}
+.step-card .step-num{width:32px;height:32px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--text3);flex-shrink:0;transition:.3s;}
+.step-card.expanded .step-num{background:var(--accent);color:#fff;}
+.step-card h4{font-size:15px;font-weight:700;margin-bottom:4px;}
+.step-card p{font-size:13px;color:var(--text2);line-height:1.6;}
+.step-detail{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}
+.step-card.expanded .step-detail{display:block;}
+.wa-sim{max-width:360px;background:#0b141a;border-radius:12px;overflow:hidden;}
+.wa-hdr{background:#1f2c34;padding:12px 16px;display:flex;align-items:center;gap:12px;}
+.wa-av{width:36px;height:36px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.wa-hdr .wn{font-size:15px;font-weight:600;color:#e9edef;}.wa-hdr .ws{font-size:12px;color:#8696a0;}
+.wa-body{padding:14px;min-height:220px;}
+.wa-m{max-width:80%;padding:8px 12px;border-radius:8px;margin-bottom:7px;font-size:13px;line-height:1.45;animation:wmIn .35s ease;}
+.wa-m.in{background:#1f2c34;color:#e9edef;}.wa-m.out{background:#005c4b;color:#e9edef;margin-left:auto;}
+.wa-m .wt{font-size:10px;color:#8696a0;text-align:right;margin-top:3px;}
+@keyframes wmIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.ocr-step{padding:16px;border-radius:10px;margin-bottom:8px;transition:all .4s;opacity:0;transform:translateX(20px);}
+.ocr-step.vis{opacity:1;transform:none;}
+.ocr-step.scanning{background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2);}
+.ocr-step.detected{background:var(--green-bg);border:1px solid rgba(34,197,94,.2);}
+.ocr-step.sent{background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2);}
+.ocr-step h5{font-size:14px;font-weight:700;margin-bottom:4px;}.ocr-step p{font-size:12px;color:var(--text2);line-height:1.5;margin:0;}
+.ocr-data{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.ocr-data div{background:var(--bg3);padding:8px 12px;border-radius:6px;}.ocr-data .od-label{font-size:10px;color:var(--text3);text-transform:uppercase;}.ocr-data .od-value{font-size:15px;font-weight:700;margin-top:2px;}
+.rot-visual{display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+.rot-center{text-align:center;flex:0 0 160px;}
+.rot-center .rot-link{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:8px;}
+.rot-lines{flex:1;display:flex;flex-direction:column;gap:8px;}
+.rot-line{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px;transition:.3s;}
+.rot-line.active{border-color:var(--green);}.rot-line.banned{opacity:.4;border-color:var(--red);}
+.rot-line .rl-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}.rot-line .rl-dot.on{background:var(--green);}.rot-line .rl-dot.off{background:var(--red);}
+.rot-line .rl-info{flex:1;font-size:12px;}
+.rot-line .rl-badge{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:600;}.rot-line .rl-badge.on{background:var(--green-bg);color:var(--green);}.rot-line .rl-badge.off{background:rgba(239,68,68,.12);color:var(--red);}
+.rot-anim{animation:pulse 2s infinite;}@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.anim-flow{display:flex;align-items:center;justify-content:center;gap:0;margin:50px auto;max-width:900px;flex-wrap:wrap;}
+.af-step{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px 20px;width:190px;text-align:center;opacity:0;transform:translateY(20px);transition:all .6s ease;}
+.af-step.visible{opacity:1;transform:translateY(0);}.af-step.active{border-color:var(--accent);box-shadow:0 0 30px rgba(99,102,241,.15);transform:translateY(-4px);}
+.af-step .af-num{width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;margin:0 auto 12px;}
+.af-step .af-icon{font-size:32px;margin-bottom:8px;}.af-step h4{font-size:14px;font-weight:700;margin-bottom:6px;}.af-step p{font-size:12px;color:var(--text2);line-height:1.5;}
+.af-arrow{font-size:24px;color:var(--accent);padding:0 8px;opacity:0;transition:opacity .4s .3s;}.af-arrow.visible{opacity:1;}
+.phase-transition{text-align:center;padding:80px 40px;background:linear-gradient(180deg,var(--bg) 0%,rgba(99,102,241,.03) 50%,var(--bg) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.phase-transition h2{font-size:32px;font-weight:800;margin-bottom:10px;}.phase-transition p{font-size:17px;color:var(--text2);margin-bottom:28px;max-width:600px;margin-left:auto;margin-right:auto;}
+#simulatorApp{position:fixed;inset:0;z-index:200;display:none;flex-direction:row;background:var(--bg);}#simulatorApp.vis{display:flex;}
+.sb{width:200px;background:var(--bg);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;}
+.sb-proj{padding:16px;border-bottom:1px solid var(--border);}.sb-proj-name{font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;}
+.sb-nav{flex:1;padding:12px 0;overflow-y:auto;}.sb-sec{padding:0 12px;margin-bottom:16px;}
+.sb-sec-t{font-size:10px;text-transform:uppercase;color:var(--text3);letter-spacing:1.5px;font-weight:700;padding:0 8px;margin-bottom:6px;}
+.sb-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--text2);font-weight:500;transition:.15s;}
+.sb-item:hover{background:rgba(255,255,255,.05);color:var(--text);}.sb-item.act{background:var(--accent-bg);color:var(--accent2);font-weight:600;}
+.sb-item svg{width:16px;height:16px;fill:currentColor;flex-shrink:0;}
+.sb-bottom{padding:12px 16px;border-top:1px solid var(--border);}.sb-cred{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);}
+.sim-main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--bg2);}
+.topbar{padding:14px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:var(--bg2);}
+.topbar h1{font-size:18px;font-weight:700;}
+.topbar-r{display:flex;gap:10px;align-items:center;}
+.tb{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:12px;color:var(--text2);cursor:pointer;font-family:inherit;transition:.15s;display:flex;align-items:center;gap:4px;}
+.tb:hover{border-color:var(--text3);color:var(--text);}
+.content{flex:1;overflow-y:auto;padding:24px 28px;}
+.panel{display:none;animation:fadeIn .3s ease;}.panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+.ag{display:grid;gap:16px;}.ag.r1{grid-template-columns:1fr 1fr;}.ag.r2{grid-template-columns:1fr 1fr 1fr;}
+.ac{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:20px;cursor:pointer;transition:.2s;}.ac:hover{border-color:var(--accent);transform:translateY(-2px);}
+.ac .ac-t{font-size:13px;color:var(--text2);}.ac .ac-v{font-size:32px;font-weight:800;margin:8px 0 2px;}.ac .ac-s{font-size:13px;color:var(--green);font-weight:600;}
+.ac .ac-d{font-size:11px;color:var(--text3);margin-top:4px;display:flex;align-items:center;gap:4px;}.ac .ac-d .dot{width:8px;height:8px;border-radius:50%;}
+.ac-ch{height:120px;margin-top:12px;}.ac-ch canvas{width:100%!important;height:100%!important;}
+.rc{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:20px;}.rc h3{font-size:13px;color:var(--text2);margin-bottom:14px;}
+.rr{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:6px;margin-bottom:3px;font-size:13px;transition:.15s;}
+.rr:hover{background:var(--bg3);}.rr.hl{background:var(--accent-bg);}.rr .rl{color:var(--text2);}.rr .rv{font-weight:700;}
+.cv-search{display:flex;gap:10px;margin-bottom:16px;}
+.cv-search input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 14px;color:var(--text);font-size:13px;font-family:inherit;outline:none;}
+.cv-list{display:flex;flex-direction:column;gap:2px;flex:1;}
+.cv-item{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:.15s;}
+.cv-item:hover,.cv-item.sel{border-color:var(--accent);background:var(--bg3);}
+.cv-item .cv-amt{font-size:16px;font-weight:700;color:var(--green);min-width:100px;}.cv-item .cv-info{flex:1;}.cv-item .cv-nm{font-size:13px;font-weight:600;}.cv-item .cv-dt{font-size:11px;color:var(--text3);margin-top:2px;}
+.cv-det{width:340px;background:var(--bg);border:1px solid var(--border);border-radius:10px;margin-left:16px;padding:24px;}
+.cv-det h3{font-size:15px;font-weight:700;margin-bottom:16px;}
+.cv-det .cd-img{width:100%;height:140px;background:var(--bg3);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:40px;margin-bottom:16px;}
+.cd-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;}.cd-row:last-child{border:none;}.cd-row .cdl{color:var(--text3);}.cd-row .cdv{font-weight:600;}
+.ag-tbl{width:100%;border-collapse:separate;border-spacing:0 2px;}
+.ag-tbl th{text-align:left;padding:10px 16px;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;}
+.ag-tbl td{padding:10px 16px;font-size:13px;background:var(--bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.ag-tbl tr td:first-child{border-left:1px solid var(--border);border-radius:8px 0 0 8px;}.ag-tbl tr td:last-child{border-right:1px solid var(--border);border-radius:0 8px 8px 0;}
+.stg{padding:3px 10px;border-radius:4px;font-size:11px;font-weight:600;}.stg-c{background:var(--green-bg);color:var(--green);}.stg-ch{background:var(--accent-bg);color:var(--accent2);}.stg-cl{background:rgba(245,158,11,.12);color:var(--orange);}
+.pg-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px 20px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:.15s;margin-bottom:6px;}.pg-item:hover{border-color:var(--accent);}
+.pg-item .pg-ic{width:40px;height:40px;border-radius:8px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:20px;}
+.pg-item .pg-info{flex:1;}.pg-item .pg-nm{font-size:14px;font-weight:600;}.pg-item .pg-url{font-size:12px;color:var(--text3);margin-top:2px;font-family:monospace;}
+.pg-item .pg-stats{display:flex;gap:16px;font-size:12px;color:var(--text3);margin-top:4px;}.pg-item .pg-stats strong{color:var(--text2);}
+.ln-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+.ln-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:20px;transition:.15s;cursor:pointer;}.ln-card:hover{border-color:var(--accent);}
+.ln-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}.ln-nm{font-size:15px;font-weight:700;}
+.ln-badge{padding:4px 10px;border-radius:4px;font-size:11px;font-weight:600;}.ln-on{background:var(--green-bg);color:var(--green);}
+.ln-acts{display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
+.ln-act{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:7px;font-size:11px;color:var(--text2);text-align:center;cursor:pointer;font-family:inherit;transition:.15s;}.ln-act:hover{border-color:var(--text3);color:var(--text);}
+.cfg{max-width:600px;}.cfg-sec{margin-bottom:28px;}.cfg-sec h3{font-size:15px;font-weight:700;margin-bottom:12px;}
+.cfg-r{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);}.cfg-r:last-child{border:none;}.cfg-r .cl{font-size:13px;color:var(--text2);}
+.ed-wrap{position:fixed;inset:0;z-index:300;background:var(--bg);display:none;flex-direction:column;}.ed-wrap.vis{display:flex;}
+.ed-top{display:flex;align-items:center;padding:8px 16px;border-bottom:1px solid var(--border);gap:12px;}
+.ed-back{background:none;border:none;color:var(--text2);cursor:pointer;font-size:13px;font-family:inherit;display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:6px;}.ed-back:hover{background:var(--bg3);color:var(--text);}
+.ed-tabs{display:flex;gap:0;margin-left:20px;}
+.ed-tab{padding:8px 16px;font-size:13px;font-weight:500;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:.15s;}.ed-tab.act{color:var(--text);border-bottom-color:var(--accent);}.ed-tab:hover{color:var(--text2);}
+.ed-main{flex:1;display:flex;overflow:hidden;}
+.ed-canvas{flex:1;background:var(--bg3);display:flex;align-items:center;justify-content:center;overflow:auto;}
+.ed-props{width:240px;border-left:1px solid var(--border);padding:16px;overflow-y:auto;background:var(--bg);}
+.ed-settings{flex:1;display:none;padding:24px 32px;overflow-y:auto;background:var(--bg2);max-width:700px;}.ed-settings.vis{display:block;}
+.se-f{margin-bottom:20px;}.se-f label{font-size:12px;font-weight:600;color:var(--text2);display:block;margin-bottom:6px;}
+.se-f input,.se-f textarea{width:100%;max-width:500px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:13px;font-family:inherit;outline:none;}
+.se-f textarea{min-height:70px;resize:vertical;}.se-f .hint{font-size:11px;color:var(--text3);margin-top:4px;}
+.tour-tip{position:relative;background:var(--accent);color:#fff;padding:16px 20px;border-radius:12px;font-size:13px;line-height:1.6;margin-bottom:16px;animation:fadeUp .3s ease;}
+.tour-tip h5{font-size:14px;font-weight:700;margin-bottom:6px;}.tour-tip .tip-step{font-size:11px;opacity:.7;margin-bottom:4px;}
+.tour-tip .tip-btns{display:flex;gap:8px;margin-top:12px;}
+.tour-tip .tip-btn{background:rgba(255,255,255,.2);color:#fff;border:none;padding:6px 14px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;}.tour-tip .tip-btn:hover{background:rgba(255,255,255,.3);}.tour-tip .tip-btn.primary{background:rgba(255,255,255,.9);color:var(--accent);}
+.tour-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:2000;background:var(--border);}.tour-progress .tp-fill{height:100%;background:var(--accent);transition:width .5s ease;width:0;}
+.checklist{list-style:none;padding:0;}
+.checklist li{padding:12px 16px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;display:flex;align-items:center;gap:12px;font-size:14px;cursor:pointer;transition:.15s;}.checklist li:hover{border-color:var(--accent);}
+.checklist li .check{width:22px;height:22px;border:2px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s;font-size:12px;color:transparent;}
+.checklist li.done .check{background:var(--green);border-color:var(--green);color:#fff;}
+.checklist li .cl-where{font-size:11px;color:var(--text3);margin-left:auto;flex-shrink:0;}
+.phone-mock{width:280px;background:#000;border-radius:28px;padding:8px;box-shadow:0 20px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05);}
+.phone-scr{border-radius:22px;overflow:hidden;position:relative;}
+.phone-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:24px;background:#000;border-radius:0 0 16px 16px;z-index:2;}
+::-webkit-scrollbar{width:5px;height:5px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+@media(max-width:768px){.nav-links{display:none;}.section{padding:60px 20px;}.section h2{font-size:28px;}.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}.ag.r1,.ag.r2{grid-template-columns:1fr;}.af-step{width:100%;}.af-arrow{display:none;}.sb{display:none;}}
+
+/* === NEW STYLES FOR EXPANDED PHASES === */
+.ai-chat-demo{background:var(--bg3);border-radius:12px;padding:20px;max-width:500px;}
+.ai-chat-msgs{min-height:180px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px;}
+.ai-msg{padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.5;max-width:85%;animation:fadeUp .3s ease;}
+.ai-msg.user{background:var(--accent);color:#fff;align-self:flex-end;border-bottom-right-radius:4px;}
+.ai-msg.bot{background:var(--bg2);border:1px solid var(--border);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px;}
+.ai-chat-input{display:flex;gap:8px;}
+.ai-chat-input input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:13px;outline:none;font-family:inherit;}
+.ai-chat-input button{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:600;}
+.template-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:.25s;}
+.template-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.3);}
+.template-card .tc-preview{height:120px;display:flex;align-items:center;justify-content:center;font-size:40px;}
+.template-card .tc-info{padding:14px;border-top:1px solid var(--border);}
+.template-card .tc-info h5{font-size:13px;font-weight:700;margin-bottom:3px;}
+.template-card .tc-info p{font-size:11px;color:var(--text3);}
+.layers-panel{width:180px;border-right:1px solid var(--border);padding:12px;background:var(--bg);flex-shrink:0;overflow-y:auto;}
+.layer-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:6px;font-size:12px;color:var(--text2);cursor:pointer;transition:.15s;margin-bottom:2px;}
+.layer-item:hover{background:var(--bg3);color:var(--text);}
+.layer-item.selected{background:var(--accent-bg);color:var(--accent2);}
+.layer-item .layer-icon{font-size:14px;flex-shrink:0;}
+.layer-item .layer-vis{margin-left:auto;font-size:10px;opacity:.5;}
+.rot-table{width:100%;border-collapse:collapse;margin-top:20px;}
+.rot-table th{padding:10px 14px;text-align:left;font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid var(--border);}
+.rot-table td{padding:10px 14px;font-size:13px;border-bottom:1px solid var(--border);color:var(--text2);}
+.rot-table td:first-child{font-weight:600;color:var(--text);}
+.capi-timeline{display:flex;align-items:flex-start;gap:0;margin:32px 0;position:relative;}
+.capi-timeline::before{content:'';position:absolute;top:28px;left:0;right:0;height:3px;background:var(--border);}
+.capi-step{flex:1;text-align:center;position:relative;z-index:1;}
+.capi-step .cs-dot{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 12px;border:3px solid var(--border);background:var(--bg2);transition:.3s;}
+.capi-step.active .cs-dot{border-color:var(--green);background:var(--green-bg);}
+.capi-step .cs-label{font-size:12px;font-weight:700;margin-bottom:4px;}
+.capi-step .cs-desc{font-size:11px;color:var(--text3);line-height:1.4;}
+.capi-step .cs-time{font-size:10px;color:var(--accent2);margin-top:6px;font-weight:600;}
+.sim-entry-preview{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;max-width:800px;margin:0 auto 40px;box-shadow:0 20px 80px rgba(0,0,0,.5);}
+.sim-entry-preview .sep-bar{background:var(--bg3);padding:8px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
+.sim-entry-preview .sep-body{display:flex;min-height:300px;}
+.sim-entry-preview .sep-sidebar{width:160px;background:var(--bg);border-right:1px solid var(--border);padding:12px;}
+.sim-entry-preview .sep-main{flex:1;padding:20px;background:var(--bg2);}
+.sim-info-banner{border-radius:10px;padding:14px 18px;margin-bottom:20px;font-size:13px;line-height:1.6;display:flex;gap:12px;align-items:flex-start;}
+.sim-info-banner .sib-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+.sib-blue{background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.15);color:var(--accent2);}
+.sib-green{background:var(--green-bg);border:1px solid rgba(34,197,94,.15);color:var(--green);}
+.sib-orange{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.15);color:var(--orange);}
+.sib-purple{background:rgba(167,139,250,.06);border:1px solid rgba(167,139,250,.15);color:var(--purple);}
+.metric-popup{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px;z-index:10;box-shadow:0 8px 30px rgba(0,0,0,.4);font-size:12px;line-height:1.6;color:var(--text2);margin-top:8px;}
+.metric-popup.show{display:block;animation:fadeUp .2s ease;}
+.ac.has-popup{position:relative;}
+.meta-mockup{background:#fff;border-radius:12px;padding:24px;max-width:600px;margin:20px auto;color:#1c1e21;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+.meta-mockup h5{font-size:16px;font-weight:700;margin-bottom:16px;color:#1c1e21;}
+.meta-mockup .mm-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;margin-bottom:4px;font-size:14px;color:#444;}
+.meta-mockup .mm-row:hover{background:#f0f2f5;}
+.meta-mockup .mm-row .mm-icon{width:32px;height:32px;background:#e4e6eb;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.meta-mockup .mm-row.selected{background:#e7f3ff;color:#1877f2;font-weight:600;}
+.diag-tree{margin-top:12px;}
+.diag-item{background:var(--bg2);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden;}
+.diag-item summary{padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;list-style:none;}
+.diag-item summary::-webkit-details-marker{display:none;}
+.diag-item summary::before{content:'▶';font-size:10px;color:var(--text3);transition:transform .2s;}
+.diag-item[open] summary::before{transform:rotate(90deg);}
+.diag-item .diag-content{padding:0 20px 16px;font-size:13px;color:var(--text2);line-height:1.7;}
+.diag-item .diag-content .diag-step{padding:10px 14px;background:var(--bg3);border-radius:8px;margin-bottom:6px;border-left:3px solid var(--accent);}
+.glossary-item{background:var(--bg2);border:1px solid var(--border);border-radius:10px;margin-bottom:6px;overflow:hidden;}
+.glossary-item summary{padding:14px 18px;cursor:pointer;font-size:14px;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px;}
+.glossary-item summary::-webkit-details-marker{display:none;}
+.glossary-item summary::before{content:'▶';font-size:9px;color:var(--text3);transition:transform .2s;}
+.glossary-item[open] summary::before{transform:rotate(90deg);}
+.glossary-item .gl-def{padding:0 18px 14px;font-size:13px;color:var(--text2);line-height:1.7;}
+.ed-layers{width:180px;border-right:1px solid var(--border);padding:12px;background:var(--bg);flex-shrink:0;overflow-y:auto;}
+</style>
+</head>
+<body>
+<nav class="nav" id="mainNav">
+  <div class="nav-brand" onclick="goPhase('landing')"><div class="logo"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>Convertix</div>
+  <div class="nav-links">
+    <div class="nav-link active" data-phase="landing" onclick="goPhase('landing')">Inicio</div>
+    <div class="nav-link" data-phase="explainer" onclick="goPhase('explainer')">Como Funciona</div>
+    <div class="nav-link" data-phase="simulator" onclick="goPhase('simulator')">Simulador</div>
+    <div class="nav-link" data-phase="kickoff" onclick="goPhase('kickoff')">Guia de Kickoff</div>
+  </div>
+  <button class="nav-cta" onclick="goPhase('simulator')">Probar Simulador</button>
+</nav>
+
+<!-- ========== PHASE 1: LANDING ========== -->
+<div class="phase active" id="phase-landing">
+<div style="padding:120px 40px 80px;text-align:center;position:relative;overflow:hidden;">
+  <div style="position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(99,102,241,.08) 0%,transparent 60%);pointer-events:none;animation:heroGlow 6s ease-in-out infinite;"></div>
+  <style>@keyframes heroGlow{0%,100%{opacity:.5;transform:translateX(-50%) scale(1);}50%{opacity:1;transform:translateX(-50%) scale(1.1);}}</style>
+  <div style="position:relative;z-index:1;max-width:900px;margin:0 auto;">
+    <div class="section-badge badge-blue" style="animation:fadeUp .6s ease;">PLATAFORMA DE CONVERSION PARA WHATSAPP</div>
+    <h1 style="font-size:52px;font-weight:900;line-height:1.12;margin-bottom:20px;animation:fadeUp .6s ease .1s both;background:linear-gradient(135deg,#fff 0%,#a5b4fc 50%,#818cf8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Que Meta Optimice por<br>Ventas Reales, No por Clics</h1>
+    <p style="font-size:20px;color:var(--text2);line-height:1.7;max-width:720px;margin:0 auto 36px;animation:fadeUp .6s ease .2s both;">Conecta tus anuncios de Meta y TikTok con las ventas que cerras por WhatsApp. <strong style="color:#fff;">Convertix le dice al algoritmo quienes son tus compradores</strong> para que te traiga mas personas iguales.</p>
+    <div style="display:flex;gap:32px;justify-content:center;margin-bottom:40px;flex-wrap:wrap;animation:fadeUp .6s ease .3s both;">
+      <div style="text-align:center;"><div style="font-size:40px;font-weight:900;color:var(--green);" id="stat1">0%</div><div style="font-size:12px;color:var(--text3);">menos CPA promedio</div></div>
+      <div style="width:1px;background:var(--border);"></div>
+      <div style="text-align:center;"><div style="font-size:40px;font-weight:900;color:var(--accent2);" id="stat2">0x</div><div style="font-size:12px;color:var(--text3);">mas rapido escalar</div></div>
+      <div style="width:1px;background:var(--border);"></div>
+      <div style="text-align:center;"><div style="font-size:40px;font-weight:900;color:var(--orange);" id="stat3">0%</div><div style="font-size:12px;color:var(--text3);">menos trabajo manual</div></div>
+    </div>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp .6s ease .4s both;">
+      <button class="btn btn-g btn-lg" onclick="goPhase('simulator')">Explorar el Simulador</button>
+      <a href="#videoSection" class="btn btn-p btn-lg">Ver Video Explicativo</a>
+      <button class="btn btn-s btn-lg" onclick="goPhase('explainer')">Como Funciona</button>
+    </div>
+  </div>
+</div>
+<div style="max-width:900px;margin:0 auto;padding:0 40px 60px;" id="videoSection">
+  <h2 style="text-align:center;font-size:28px;margin-bottom:8px;">Que es Convertix?</h2>
+  <p style="text-align:center;font-size:15px;color:var(--text2);margin-bottom:24px;">Mira como funciona la plataforma y por que es indispensable para escalar tus ventas por WhatsApp.</p>
+  <div style="max-width:820px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.4);cursor:pointer;" id="videoContainer" onclick="loadVideo()">
+    <div style="position:relative;padding-bottom:56.25%;background:#111;">
+      <img src="https://img.youtube.com/vi/M1blLe14i44/maxresdefault.jpg" alt="Convertix" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;" onerror="this.src='https://img.youtube.com/vi/M1blLe14i44/hqdefault.jpg'">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);transition:.2s;" onmouseover="this.style.background='rgba(0,0,0,.2)'" onmouseout="this.style.background='rgba(0,0,0,.35)'">
+        <div style="width:72px;height:72px;background:rgba(255,255,255,.95);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.3);"><div style="width:0;height:0;border-left:26px solid var(--accent);border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:4px;"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+<div class="section">
+  <span class="section-badge badge-red">EL PROBLEMA</span>
+  <h2>Que pasa sin Convertix?</h2>
+  <p>Meta solo sabe que alguien hizo clic y abrio WhatsApp. Nunca sabe si compro. Optimiza por curiosos, no compradores.</p>
+  <table class="comp-table"><thead><tr><th>Aspecto</th><th style="color:var(--red);">Sin Convertix</th><th style="color:var(--green);">Con Convertix</th></tr></thead><tbody>
+    <tr><td>Meta optimiza por...</td><td class="bad">Clics en WhatsApp</td><td class="good">Compras reales verificadas</td></tr>
+    <tr><td>Si banean un numero...</td><td class="bad">El anuncio se pierde</td><td class="good">Solo cambias el numero en el panel</td></tr>
+    <tr><td>Saber que anuncio genero cada venta</td><td class="bad">Imposible</td><td class="good">Atribucion exacta via CAPI</td></tr>
+    <tr><td>Marcar ventas</td><td class="bad">Manual</td><td class="good">IA lee el comprobante automaticamente</td></tr>
+    <tr><td>Distribuir leads</td><td class="bad">Manual</td><td class="good">Rotacion automatica</td></tr>
+  </tbody></table>
+</div>
+<div class="divider"></div>
+<div class="section">
+  <span class="section-badge badge-green">LO QUE GANAS</span>
+  <h2>Por que cambia las reglas del juego?</h2>
+  <p>La infraestructura para escalar tu operacion de ventas por WhatsApp de forma profesional, medible y sostenible.</p>
+  <div style="background:linear-gradient(135deg,rgba(34,197,94,.05),rgba(99,102,241,.05));border:1px solid rgba(34,197,94,.15);border-radius:16px;padding:36px;margin-bottom:32px;">
+    <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
+      <div style="font-size:56px;">🚀</div>
+      <div style="flex:1;min-width:300px;">
+        <h3 style="font-size:22px;font-weight:800;margin-bottom:12px;color:var(--green);">El Circulo Virtuoso de Datos</h3>
+        <p style="font-size:15px;color:var(--text2);line-height:1.8;">Cuantas mas ventas reporta Convertix a Meta, <strong style="color:#fff;">mejor optimiza Meta tus campanas</strong>. Tu CPA baja a medida que escalas.</p>
+        <div style="margin-top:12px;padding:10px 14px;background:var(--bg3);border-radius:8px;font-size:13px;color:var(--green);font-weight:600;">Mas datos → mejor algoritmo → mas ventas → mas datos ♾️</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid grid-3">
+    <div class="card"><div style="font-size:32px;margin-bottom:14px;">📡</div><h4 style="font-size:16px;font-weight:700;margin-bottom:8px;">Optimizacion por Ventas Reales</h4><p style="font-size:14px;color:var(--text2);">Meta busca personas que compran de verdad via CAPI.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:14px;">🧮</div><h4 style="font-size:16px;font-weight:700;margin-bottom:8px;">Cero Marcado Manual</h4><p style="font-size:14px;color:var(--text2);">La IA lee cada comprobante. Tu equipo vende, no reporta.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:14px;">🛡️</div><h4 style="font-size:16px;font-weight:700;margin-bottom:8px;">A Prueba de Baneos</h4><p style="font-size:14px;color:var(--text2);">Cambias el numero en el panel. El anuncio sigue.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:14px;">🎯</div><h4 style="font-size:16px;font-weight:700;margin-bottom:8px;">Atribucion Exacta</h4><p style="font-size:14px;color:var(--text2);">Sabe que anuncio genero cada venta.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:14px;">⚡</div><h4 style="font-size:16px;font-weight:700;margin-bottom:8px;">Escalado Ilimitado</h4><p style="font-size:14px;color:var(--text2);">Agregas lineas y presupuesto. Escalas 100x sin mas equipo.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:14px;">📈</div><h4 style="font-size:16px;font-weight:700;margin-bottom:8px;">A/B Testing Real</h4><p style="font-size:14px;color:var(--text2);">Landings ilimitadas. Compara conversiones reales.</p></div>
+  </div>
+</div>
+<div class="divider"></div>
+<div class="section">
+  <span class="section-badge badge-orange">PARA QUIEN</span>
+  <h2>Sectores que lo Usan</h2>
+  <div class="grid grid-4" style="margin-top:24px;">
+    <div class="card" style="text-align:center;"><div style="font-size:36px;margin-bottom:12px;">🎰</div><h4>Casinos</h4><p style="font-size:13px;color:var(--text2);margin-top:6px;">Anti-ban + deteccion de depositos</p></div>
+    <div class="card" style="text-align:center;"><div style="font-size:36px;margin-bottom:12px;">📚</div><h4>Infoproductos</h4><p style="font-size:13px;color:var(--text2);margin-top:6px;">Escala lanzamientos</p></div>
+    <div class="card" style="text-align:center;"><div style="font-size:36px;margin-bottom:12px;">🛒</div><h4>E-commerce</h4><p style="font-size:13px;color:var(--text2);margin-top:6px;">ROI real de cada anuncio</p></div>
+    <div class="card" style="text-align:center;"><div style="font-size:36px;margin-bottom:12px;">⚡</div><h4>Afiliados</h4><p style="font-size:13px;color:var(--text2);margin-top:6px;">Pre-landers + tracking</p></div>
+  </div>
+</div>
+<div class="phase-transition"><h2>Queres ver como funciona por dentro?</h2><p>Demos interactivas de cada funcionalidad antes de probar el simulador completo.</p><button class="btn btn-p btn-lg" onclick="goPhase('explainer')">Ver Como Funciona →</button></div>
+</div>
+
+<!-- ========== PHASE 2: EXPLAINER ========== -->
+<div class="phase" id="phase-explainer">
+
+<!-- FLOW: 4 Steps -->
+<div class="section" style="text-align:center;">
+  <span class="section-badge badge-blue">ASI FUNCIONA</span>
+  <h2 style="text-align:center;">De Anuncio a Optimizacion en 4 Pasos</h2>
+  <p style="text-align:center;margin-left:auto;margin-right:auto;max-width:700px;">Cada paso genera un evento que Meta/TikTok usa para encontrar mas compradores como los tuyos. Sin tocar codigo, sin intervenir manualmente.</p>
+  <div class="anim-flow" id="animFlow">
+    <div class="af-step" id="afs1"><div class="af-icon">📱</div><div class="af-num">1</div><h4>CAPTURAR</h4><p>El usuario ve tu anuncio y llega a tu landing page profesional creada en Convertix.</p><div style="margin-top:8px;font-size:11px;color:var(--accent2);font-weight:600;">→ Evento: PageView</div></div>
+    <div class="af-arrow" id="afa1">→</div>
+    <div class="af-step" id="afs2"><div class="af-icon">🔄</div><div class="af-num">2</div><h4>CONECTAR</h4><p>Al hacer clic, Convertix redirige al lead a una de tus lineas activas (rotacion automatica anti-ban).</p><div style="margin-top:8px;font-size:11px;color:var(--accent2);font-weight:600;">→ Evento: ClickButton + Contact</div></div>
+    <div class="af-arrow" id="afa2">→</div>
+    <div class="af-step" id="afs3"><div class="af-icon">🧾</div><div class="af-num">3</div><h4>CONVERTIR</h4><p>El cliente envia su comprobante de pago por WhatsApp. La IA de Convertix lo lee y valida automaticamente.</p><div style="margin-top:8px;font-size:11px;color:var(--green);font-weight:600;">→ Extrae: monto, banco, cuenta</div></div>
+    <div class="af-arrow" id="afa3">→</div>
+    <div class="af-step" id="afs4"><div class="af-icon">📡</div><div class="af-num">4</div><h4>OPTIMIZAR</h4><p>El evento "Purchase" se envia por CAPI a Meta/TikTok con el monto real. El algoritmo aprende y busca compradores similares.</p><div style="margin-top:8px;font-size:11px;color:var(--green);font-weight:600;">→ Evento: Purchase ($real)</div></div>
+  </div>
+  <div class="info-box info-green" style="max-width:750px;margin:0 auto;"><span class="ib-icon">✅</span><div><strong>Resultado:</strong> Tus anuncios dejan de optimizar por "clics" y empiezan a optimizar por dinero real. CPA baja, ROAS sube, escalado sostenible. Cuantas mas ventas reporta Convertix a Meta, mejor optimiza — es un circulo virtuoso.</div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== FUNCIONALIDAD 1: LANDING PAGES ===== -->
+<div class="section">
+  <span class="section-badge badge-green">FUNCIONALIDAD 1 — EL ARMA SECRETA</span>
+  <h2>Landing Pages que Convierten en Segundos</h2>
+  <p>No necesitas disenador, ni programador, ni WordPress. Convertix te da un constructor de paginas de preventa ultra-rapidas, optimizadas para movil, con <strong style="color:#fff;">IA integrada</strong> que crea tu pagina con un solo prompt.</p>
+
+  <!-- Stats bar -->
+  <div class="grid grid-4" style="margin-bottom:32px;">
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;"><div style="font-size:28px;font-weight:900;color:var(--green);">< 2 min</div><div style="font-size:12px;color:var(--text3);margin-top:4px;">Tiempo de creacion</div></div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;"><div style="font-size:28px;font-weight:900;color:var(--accent2);">∞</div><div style="font-size:12px;color:var(--text3);margin-top:4px;">Paginas ilimitadas</div></div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;"><div style="font-size:28px;font-weight:900;color:var(--orange);">🤖 IA</div><div style="font-size:12px;color:var(--text3);margin-top:4px;">Genera con un prompt</div></div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;"><div style="font-size:28px;font-weight:900;color:var(--teal);">CAPI</div><div style="font-size:12px;color:var(--text3);margin-top:4px;">Tracking integrado</div></div>
+  </div>
+
+  <!-- 2 tipos de pagina -->
+  <h3 style="font-size:20px;font-weight:800;margin-bottom:16px;">Dos Formas de Crear tu Pagina</h3>
+  <div class="grid grid-2" style="margin-bottom:24px;">
+    <div class="card" style="border:2px solid var(--green);position:relative;">
+      <div style="position:absolute;top:0;right:0;background:var(--green);color:#fff;padding:3px 12px;border-radius:0 0 0 8px;font-size:10px;font-weight:700;">RECOMENDADA</div>
+      <div style="font-size:28px;margin-bottom:10px;">🤖</div>
+      <h4 style="font-size:15px;font-weight:700;margin-bottom:6px;">HTML + Chat IA</h4>
+      <p style="font-size:13px;color:var(--text2);line-height:1.6;">La opcion mas potente. La IA genera la pagina entera con un prompt, o podes <strong style="color:#fff;">copiar y pegar codigo de disenos probados</strong>. Resultado profesional, 100% personalizable, mejor conversion.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:28px;margin-bottom:10px;">🎨</div>
+      <h4 style="font-size:15px;font-weight:700;margin-bottom:6px;">Plantillas Visuales</h4>
+      <p style="font-size:13px;color:var(--text2);line-height:1.6;">Drag & drop basico sin codigo. Util para paginas simples pero limitada en personalizacion.</p>
+    </div>
+  </div>
+
+  <!-- CTA: Diseños probados -->
+  <div style="background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(34,197,94,.08));border:1px solid var(--accent);border-radius:14px;padding:28px;text-align:center;margin-bottom:32px;">
+    <div style="font-size:32px;margin-bottom:10px;">📁</div>
+    <h4 style="font-size:18px;font-weight:800;margin-bottom:6px;">Disenos de Paginas que Mejor Convierten</h4>
+    <p style="font-size:14px;color:var(--text2);margin-bottom:16px;">Accede a una carpeta con <strong style="color:#fff;">codigos HTML listos para copiar y pegar</strong> en el editor. Son disenos probados en campanas reales con alta conversion. Solo pegas el codigo, cambias textos y listo.</p>
+    <a href="https://drive.google.com/drive/folders/1bdU5-EnLjyhay-l7JeUGzIA7ZAzf419D" target="_blank" class="btn btn-p btn-lg" style="font-size:16px;">📋 Ver Disenos Listos para Usar →</a>
+    <p style="font-size:12px;color:var(--text3);margin-top:10px;">Abre Google Drive → elige un diseno → copia el codigo → pegalo en el editor HTML de Convertix</p>
+  </div>
+
+  <!-- Editor Visual Interactivo -->
+  <h3 style="font-size:20px;font-weight:800;margin-bottom:16px;">Editor Visual — Proba en Vivo</h3>
+  <div class="demo-box"><div class="demo-header"><div class="dd r"></div><div class="dd y"></div><div class="dd g"></div><span style="font-weight:600;color:var(--text2);">Editor Visual Interactivo — Cambia colores, titulo y boton</span></div>
+    <div class="demo-body" style="padding:0;"><div style="display:flex;min-height:420px;">
+      <div style="flex:1;background:linear-gradient(135deg,#111,#1a1a2e);display:flex;align-items:center;justify-content:center;padding:20px;">
+        <div class="phone-mock"><div class="phone-scr"><div class="phone-notch"></div>
+          <div id="lpPreview" style="background:linear-gradient(135deg,#4a0080,#7c3aed,#3b0764);padding:40px 18px 24px;text-align:center;min-height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:background .5s;">
+            <div style="background:rgba(0,0,0,.25);padding:5px 12px;border-radius:8px;font-size:10px;color:rgba(255,255,255,.7);">⚡ Oferta especial</div>
+            <div id="lpTitle" style="font-size:20px;font-weight:800;color:#fbbf24;transition:color .3s;" contenteditable="true">20% En tu primera compra</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0;"><div style="width:36px;height:36px;border-radius:9px;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:18px;">📱</div><div style="width:36px;height:36px;border-radius:9px;background:#000;display:flex;align-items:center;justify-content:center;font-size:18px;">🎵</div><div style="width:36px;height:36px;border-radius:9px;background:#ff9900;display:flex;align-items:center;justify-content:center;font-size:18px;">🛒</div><div style="width:36px;height:36px;border-radius:9px;background:#1db954;display:flex;align-items:center;justify-content:center;font-size:18px;">🎶</div><div style="width:36px;height:36px;border-radius:9px;background:#e4405f;display:flex;align-items:center;justify-content:center;font-size:18px;">📷</div><div style="width:36px;height:36px;border-radius:9px;background:#5865f2;display:flex;align-items:center;justify-content:center;font-size:18px;">🎮</div></div>
+            <button id="lpBtn" style="background:var(--green);color:#fff;padding:10px 28px;border-radius:20px;font-weight:700;font-size:13px;border:none;cursor:pointer;transition:.2s;">💬 Contactanos</button>
+            <div style="font-size:11px;color:rgba(255,255,255,.6);">Aprovecha la oferta 👆</div>
+          </div>
+        </div></div>
+      </div>
+      <div style="width:220px;border-left:1px solid var(--border);padding:14px;background:var(--bg);flex-shrink:0;overflow-y:auto;">
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:700;margin-bottom:10px;">Propiedades</div>
+        <div style="margin-bottom:14px;"><label style="font-size:11px;color:var(--text3);font-weight:600;display:block;margin-bottom:4px;">Titulo</label><input type="text" value="20% En tu primera compra" oninput="document.getElementById('lpTitle').textContent=this.value" style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:7px 10px;color:var(--text);font-size:12px;font-family:inherit;outline:none;"></div>
+        <div style="margin-bottom:14px;"><label style="font-size:11px;color:var(--text3);font-weight:600;display:block;margin-bottom:4px;">Color titulo</label><input type="color" value="#fbbf24" oninput="document.getElementById('lpTitle').style.color=this.value" style="width:100%;height:32px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:2px;cursor:pointer;"></div>
+        <div style="margin-bottom:14px;"><label style="font-size:11px;color:var(--text3);font-weight:600;display:block;margin-bottom:4px;">Fondo</label><input type="color" value="#4a0080" oninput="document.getElementById('lpPreview').style.background=this.value" style="width:100%;height:32px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:2px;cursor:pointer;"></div>
+        <div style="margin-bottom:14px;"><label style="font-size:11px;color:var(--text3);font-weight:600;display:block;margin-bottom:4px;">Color boton</label><input type="color" value="#22c55e" oninput="document.getElementById('lpBtn').style.background=this.value" style="width:100%;height:32px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:2px;cursor:pointer;"></div>
+        <div style="margin-bottom:14px;"><label style="font-size:11px;color:var(--text3);font-weight:600;display:block;margin-bottom:4px;">Texto boton</label><input type="text" value="💬 Contactanos" oninput="document.getElementById('lpBtn').textContent=this.value" style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:7px 10px;color:var(--text);font-size:12px;font-family:inherit;outline:none;"></div>
+      </div>
+    </div></div>
+  </div>
+  <div style="text-align:center;font-size:13px;color:var(--text3);margin-top:8px;">👆 <strong style="color:var(--text2);">Proba el editor:</strong> cambia colores, titulo y boton — el preview se actualiza en tiempo real</div>
+
+  <!-- Chat IA Demo -->
+  <h3 style="font-size:20px;font-weight:800;margin:40px 0 16px;">Editor HTML + Chat IA — Crea Paginas con Prompts</h3>
+  <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:20px;">La opcion mas flexible. La IA genera toda la pagina a partir de una descripcion. Cuanto mas detalle des, mejor resultado. Despues podes seguir pidiendole ajustes en el mismo chat.</p>
+  <div class="demo-box"><div class="demo-header"><div class="dd r"></div><div class="dd y"></div><div class="dd g"></div><span style="font-weight:600;color:var(--text2);">Chat con IA — Escribe que queres y mirala crear</span></div>
+    <div class="demo-body" style="padding:0;"><div style="display:flex;min-height:380px;">
+      <!-- AI Chat panel -->
+      <div style="width:320px;border-right:1px solid var(--border);padding:16px;display:flex;flex-direction:column;background:var(--bg);">
+        <div style="font-size:14px;font-weight:600;margin-bottom:4px;">Asistente IA</div>
+        <p style="font-size:12px;color:var(--text3);line-height:1.5;margin-bottom:16px;">Describi los cambios que queres y la IA modifica la pagina automaticamente.</p>
+        <div class="ai-chat-msgs" id="aiChatArea">
+          <div class="ai-msg user">Crea una landing para un casino online con bono de $500, estilo premium dorado y negro</div>
+          <div class="ai-msg bot">✅ Listo! Cree tu landing con fondo negro y detalles dorados, titulo "Bono de $500", iconos de juegos y boton CTA verde. Optimizada para movil.</div>
+        </div>
+        <div class="ai-chat-input">
+          <input id="aiInput" type="text" placeholder="Ej: cambia el fondo a rojo..." onkeypress="if(event.key==='Enter')simAI()">
+          <button onclick="simAI()">→</button>
+        </div>
+      </div>
+      <!-- Preview -->
+      <div id="aiPreview" style="flex:1;background:#111;display:flex;align-items:center;justify-content:center;transition:background .5s;overflow:hidden;">
+        <div style="text-align:center;padding:32px;max-width:400px;">
+          <div style="font-size:48px;margin-bottom:16px;">🎰</div>
+          <h2 style="font-size:28px;font-weight:800;color:#fbbf24;margin-bottom:8px;">Bono de $500</h2>
+          <h3 style="font-size:16px;font-weight:600;color:#b8860b;margin-bottom:16px;">de Bienvenida</h3>
+          <div style="display:flex;gap:8px;justify-content:center;margin-bottom:20px;">
+            <span style="background:#222;padding:8px 12px;border-radius:8px;font-size:20px;">🃏</span>
+            <span style="background:#222;padding:8px 12px;border-radius:8px;font-size:20px;">🎲</span>
+            <span style="background:#222;padding:8px 12px;border-radius:8px;font-size:20px;">🎰</span>
+            <span style="background:#222;padding:8px 12px;border-radius:8px;font-size:20px;">⚽</span>
+          </div>
+          <p style="color:#999;font-size:14px;margin-bottom:20px;">Registrate y recibi tu bono exclusivo.</p>
+          <button style="background:#22c55e;color:#fff;border:none;padding:12px 32px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;">💬 Reclamar Bono</button>
+        </div>
+      </div>
+    </div></div>
+  </div>
+  <div style="text-align:center;font-size:13px;color:var(--text3);margin-top:8px;">👆 <strong style="color:var(--text2);">Proba el chat IA:</strong> escribi "cambia el fondo a rojo" o "agrega un contador" y mira la simulacion</div>
+
+  <!-- Templates -->
+  <h3 style="font-size:20px;font-weight:800;margin:40px 0 16px;">Disenos Probados — Copia y Pega</h3>
+  <div class="grid grid-4">
+    <div class="template-card"><div class="tc-preview" style="background:linear-gradient(135deg,#1a0033,#4a0080);">🎰</div><div class="tc-info"><h5>Casino / Apuestas</h5><p>Alta conversion</p></div></div>
+    <div class="template-card"><div class="tc-preview" style="background:linear-gradient(135deg,#0f766e,#14b8a6);">📚</div><div class="tc-info"><h5>Infoproductos</h5><p>Estilo educativo</p></div></div>
+    <div class="template-card"><div class="tc-preview" style="background:linear-gradient(135deg,#7c2d12,#ea580c);">🛍️</div><div class="tc-info"><h5>E-commerce</h5><p>Ofertas y promos</p></div></div>
+    <div class="template-card"><div class="tc-preview" style="background:linear-gradient(135deg,#1e1b4b,#6366f1);">⚽</div><div class="tc-info"><h5>Deportivas</h5><p>Apuestas deportivas</p></div></div>
+  </div>
+  <div style="text-align:center;margin-top:16px;"><a href="https://drive.google.com/drive/folders/1bdU5-EnLjyhay-l7JeUGzIA7ZAzf419D" target="_blank" class="btn btn-s btn-sm">📁 Ver todos los disenos en Google Drive →</a></div>
+
+  <div class="info-box info-green" style="margin-top:24px;"><span class="ib-icon">✅</span><div><strong>No necesitas instalar codigo de pixel.</strong> Solo pegas los IDs y tokens en Settings. Convertix envia todos los eventos (PageView, Click, Contact, Purchase) directamente por API de Conversiones server-side — mas preciso que el pixel del navegador, no se ve afectado por bloqueadores, y funciona con iOS 14+.</div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== FUNCIONALIDAD 2: LINEAS + ROTACION ===== -->
+<div class="section">
+  <span class="section-badge badge-blue">FUNCIONALIDAD 2</span>
+  <h2>Lineas de WhatsApp + Rotacion Anti-Ban</h2>
+  <p>Conecta multiples numeros de WhatsApp y distribuye leads automaticamente. Si una linea cae, tu operacion sigue sin interrupciones. Un solo anuncio alimenta a todo tu equipo de agentes.</p>
+
+  <!-- Rotation Visual -->
+  <div class="demo-box"><div class="demo-header"><div class="dd r"></div><div class="dd y"></div><div class="dd g"></div><span style="font-weight:600;color:var(--text2);">Rotacion Inteligente — Ejemplo en Vivo</span></div>
+    <div class="demo-body">
+      <div class="rot-visual">
+        <div class="rot-center"><div class="rot-link"><div style="font-size:36px;margin-bottom:6px;">🔗</div><p style="font-size:11px;color:var(--text3);font-family:monospace;">convertixapp.com/<br>mi-landing</p></div><div style="font-size:12px;color:var(--text2);">1 enlace para<br>todos los anuncios</div></div>
+        <div style="color:var(--accent);font-size:28px;" class="rot-anim">⟹</div>
+        <div class="rot-lines">
+          <div class="rot-line active"><span class="rl-dot on"></span><div class="rl-info"><strong>Linea 1</strong> — +5491168827771<br><span style="color:var(--text3);">Agente Maria · 23 leads hoy</span></div><span class="rl-badge on">Activa</span></div>
+          <div class="rot-line active"><span class="rl-dot on"></span><div class="rl-info"><strong>Linea 2</strong> — +5491168044692<br><span style="color:var(--text3);">Agente Pedro · 21 leads hoy</span></div><span class="rl-badge on">Activa</span></div>
+          <div class="rot-line banned"><span class="rl-dot off"></span><div class="rl-info"><strong>Linea 3</strong> — +5491111222333<br><span style="color:var(--text3);">Bloqueada por WhatsApp</span></div><span class="rl-badge off">Ban</span></div>
+          <div class="rot-line active"><span class="rl-dot on"></span><div class="rl-info"><strong>Linea 4</strong> — +5491144455566<br><span style="color:var(--text3);">Agente Ana · 24 leads hoy</span></div><span class="rl-badge on">Activa</span></div>
+        </div>
+      </div>
+      <div class="info-box info-green" style="margin-top:16px;"><span class="ib-icon">✅</span><div><strong>Linea 3 baneada, pero:</strong> El anuncio sigue corriendo. Los leads se redistribuyen entre las 3 lineas activas. <strong>Sticky routing:</strong> el mismo visitante siempre va al mismo agente — no hay cruces.</div></div>
+    </div>
+  </div>
+
+  <!-- Rotation behavior table -->
+  <h3 style="font-size:18px;font-weight:700;margin:28px 0 12px;">Como Funciona la Redistribucion</h3>
+  <table class="rot-table">
+    <thead><tr><th>Situacion</th><th>Que Pasa</th></tr></thead>
+    <tbody>
+      <tr><td>Hay 3 lineas activas</td><td>Los leads se distribuyen entre las 3 de forma automatica y equilibrada.</td></tr>
+      <tr><td>Una linea se desconecta o es baneada</td><td>Los leads se redistribuyen entre las que siguen activas. El anuncio en Meta no se toca.</td></tr>
+      <tr><td>Se agrega una linea nueva</td><td>Entra al pool automaticamente y empieza a recibir leads junto con las demas.</td></tr>
+      <tr><td>Un mismo visitante vuelve a hacer clic</td><td>Siempre va a la misma linea asignada la primera vez (sticky routing).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="info-box info-orange" style="margin-top:16px;"><span class="ib-icon">⚠️</span><div><strong>Warm-up obligatorio para numeros nuevos:</strong> Dia 1 → solo 5-10 mensajes a contactos reales, sin links, con datos moviles (no WiFi). Dia 2 → 20-30 mensajes, maximo 1 link. Dia 3 → ya podes conectar a campanas. Saltarse esto aumenta mucho el riesgo de baneo.</div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== FUNCIONALIDAD 3: OCR ===== -->
+<div class="section">
+  <span class="section-badge badge-orange">FUNCIONALIDAD 3</span>
+  <h2>Lectura Automatica de Comprobantes (IA)</h2>
+  <p>Esta es la funcionalidad que separa a los aficionados de los profesionales. Convertix detecta automaticamente cuando un cliente envia un comprobante de pago por WhatsApp, extrae los datos y lo vincula al anuncio exacto que genero esa venta.</p>
+
+  <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">Simulacion: un Cliente Envia su Comprobante</h3>
+  <div class="demo-box"><div class="demo-header"><div class="dd r"></div><div class="dd y"></div><div class="dd g"></div><span style="font-weight:600;color:var(--text2);">WhatsApp → Convertix (automatico)</span></div>
+    <div class="demo-body"><div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;">
+      <div style="flex:1;min-width:300px;">
+        <div class="wa-sim"><div class="wa-hdr"><div class="wa-av">👤</div><div><div class="wn">Carlos Lopez</div><div class="ws">en linea</div></div></div>
+          <div class="wa-body" id="ocrChat"><div class="wa-m in">Hola! Quiero info sobre la promo. Mi codigo: 847293615<div class="wt">14:23</div></div><div class="wa-m out">Bienvenido Carlos! Para activar tu promo, hace el deposito y envianos el comprobante aqui 👇<div class="wt">14:24</div></div></div>
+        </div>
+        <div style="text-align:center;margin-top:14px;"><button class="btn btn-p" onclick="simOCR()" id="ocrBtn">▶ Simular: Carlos envia su comprobante</button></div>
+      </div>
+      <div style="flex:1;min-width:300px;" id="ocrResultArea"><div style="text-align:center;padding:40px 20px;color:var(--text3);"><div style="font-size:48px;margin-bottom:12px;">⏳</div><p style="font-size:14px;">Esperando que el cliente envie su comprobante de pago...</p><p style="font-size:12px;margin-top:8px;">La IA detecta automaticamente cualquier imagen de pago</p></div></div>
+    </div></div>
+  </div>
+
+  <!-- What it detects -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;">
+    <div class="card"><h4 style="font-size:15px;font-weight:700;margin-bottom:8px;">📊 Que extrae la IA</h4><p style="font-size:13px;color:var(--text2);line-height:1.7;">Monto transferido, banco emisor, numero de cuenta destino, fecha de la operacion. Todo se vincula automaticamente al codigo {ref} del anuncio original.</p></div>
+    <div class="card"><h4 style="font-size:15px;font-weight:700;margin-bottom:8px;">📡 Que pasa despues</h4><p style="font-size:13px;color:var(--text2);line-height:1.7;">El evento <strong style="color:var(--green);">Purchase</strong> se envia a Meta/TikTok con el monto real. Meta recibe: "esta persona compro $5,000" → busca mas personas iguales.</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== FUNCIONALIDAD 4: CAPI TIMELINE ===== -->
+<div class="section">
+  <span class="section-badge badge-purple">FUNCIONALIDAD 4</span>
+  <h2>Eventos CAPI a Meta y TikTok</h2>
+  <p>4 eventos server-side que se envian automaticamente sin depender del pixel del navegador. No se ve afectado por bloqueadores de anuncios ni por iOS 14+.</p>
+
+  <!-- CAPI Timeline visual -->
+  <div class="capi-timeline" id="capiTimeline">
+    <div class="capi-step" id="cs1"><div class="cs-dot">👁️</div><div class="cs-label">PageView</div><div class="cs-desc">Visitante llega a tu landing page</div><div class="cs-time">t=0s</div></div>
+    <div class="capi-step" id="cs2"><div class="cs-dot">👆</div><div class="cs-label">ClickButton</div><div class="cs-desc">Hace clic en el boton de WhatsApp</div><div class="cs-time">t=3s</div></div>
+    <div class="capi-step" id="cs3"><div class="cs-dot">💬</div><div class="cs-label">Contact</div><div class="cs-desc">Envia su primer mensaje con el codigo {ref}</div><div class="cs-time">t=15s</div></div>
+    <div class="capi-step active" id="cs4"><div class="cs-dot">💰</div><div class="cs-label" style="color:var(--green);">Purchase</div><div class="cs-desc" style="color:var(--green);">La IA detecta un comprobante con monto real</div><div class="cs-time">t=variable</div></div>
+  </div>
+
+  <div style="text-align:center;margin:8px 0;"><button class="btn btn-s btn-sm" onclick="animCAPI()">▶ Animar secuencia de eventos</button></div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;">
+    <div class="info-box info-green"><span class="ib-icon">💡</span><div><strong>Purchase es el evento clave.</strong> Es el que le ensena a Meta como son tus compradores reales. Sin este evento, tus campanas optimizan por clics vacios. Nunca lo desactives.</div></div>
+    <div class="info-box info-blue"><span class="ib-icon">⚙️</span><div><strong>Cada evento se puede activar/desactivar</strong> independientemente para Meta y para TikTok desde Configuracion → Atribucion de Campanas.</div></div>
+  </div>
+</div>
+
+<!-- Sectors -->
+<div class="divider"></div>
+<div class="section">
+  <span class="section-badge badge-orange">CASOS DE USO</span>
+  <h2>Para Quien es Convertix?</h2>
+  <div class="grid grid-4" style="margin-top:24px;">
+    <div class="card"><div style="font-size:32px;margin-bottom:12px;">🎰</div><h4 style="font-size:15px;font-weight:700;margin-bottom:6px;">Casinos Online</h4><p style="font-size:13px;color:var(--text2);line-height:1.6;">Proteccion ante caidas de WhatsApp. Tracking automatico de depositos. Rotacion entre 50+ agentes.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:12px;">📚</div><h4 style="font-size:15px;font-weight:700;margin-bottom:6px;">Infoproductos</h4><p style="font-size:13px;color:var(--text2);line-height:1.6;">Escalado masivo de lanzamientos distribuyendo leads a equipos de ventas grandes.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:12px;">🛒</div><h4 style="font-size:15px;font-weight:700;margin-bottom:6px;">E-commerce</h4><p style="font-size:13px;color:var(--text2);line-height:1.6;">Atribucion exacta de que anuncio genero cada venta cerrada en el chat.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:12px;">⚡</div><h4 style="font-size:15px;font-weight:700;margin-bottom:6px;">Afiliados</h4><p style="font-size:13px;color:var(--text2);line-height:1.6;">Pre-landers rapidos con redireccionamiento oculto y tracking por referencia.</p></div>
+  </div>
+</div>
+
+<div class="phase-transition"><h2>Listo para verlo en accion?</h2><p>Simulacion interactiva del dashboard real de Convertix. Navega por cada seccion.</p><button class="btn btn-g btn-lg" onclick="goPhase('simulator')">🚀 Entrar al Simulador</button></div>
+</div>
+
+<!-- ========== PHASE 3: SIMULATOR ========== -->
+<div class="phase" id="phase-simulator">
+
+<!-- Hero entry -->
+<div class="section" style="padding-top:100px;text-align:center;">
+  <span class="section-badge badge-blue">SIMULADOR INTERACTIVO</span>
+  <h2 style="font-size:40px;">Explora el Panel de Convertix</h2>
+  <p style="font-size:17px;color:var(--text2);max-width:700px;margin:0 auto 40px;">Una replica fiel del dashboard real. Navega por cada seccion, haz clic en las metricas, explora conversiones y ve como se configura todo — sin necesitar una cuenta.</p>
+
+  <!-- Preview mockup of the panel -->
+  <div class="sim-entry-preview">
+    <div class="sep-bar">
+      <div class="dd r"></div><div class="dd y"></div><div class="dd g"></div>
+      <span style="font-size:12px;color:var(--text3);margin-left:8px;">app.convertixapp.com — Proyecto Demo</span>
+    </div>
+    <div class="sep-body">
+      <div class="sep-sidebar">
+        <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:12px;">Proyecto Demo</div>
+        <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Gestion</div>
+        <div style="font-size:12px;padding:6px 8px;background:var(--accent-bg);color:var(--accent2);border-radius:4px;margin-bottom:3px;font-weight:600;">📊 Analytics</div>
+        <div style="font-size:12px;padding:6px 8px;color:var(--text3);margin-bottom:3px;">💰 Conversiones</div>
+        <div style="font-size:12px;padding:6px 8px;color:var(--text3);margin-bottom:3px;">👥 Agenda</div>
+        <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin:12px 0 6px;">Herramientas</div>
+        <div style="font-size:12px;padding:6px 8px;color:var(--text3);margin-bottom:3px;">📄 Paginas</div>
+        <div style="font-size:12px;padding:6px 8px;color:var(--text3);margin-bottom:3px;">📱 Lineas</div>
+        <div style="font-size:12px;padding:6px 8px;color:var(--text3);">⚙️ Configuracion</div>
+      </div>
+      <div class="sep-main">
+        <div style="font-size:16px;font-weight:700;margin-bottom:16px;">Analytics</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;">
+            <div style="font-size:11px;color:var(--text3);">Conversiones</div>
+            <div style="font-size:24px;font-weight:800;margin:4px 0;">196</div>
+            <div style="font-size:11px;color:var(--green);">$1.650.854</div>
+            <div style="height:40px;margin-top:8px;background:linear-gradient(90deg,rgba(99,102,241,.1),rgba(99,102,241,.2),rgba(99,102,241,.1));border-radius:4px;"></div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;">
+            <div style="font-size:11px;color:var(--text3);">Chats</div>
+            <div style="font-size:24px;font-weight:800;margin:4px 0;">646</div>
+            <div style="height:40px;margin-top:8px;background:linear-gradient(90deg,rgba(34,197,94,.1),rgba(34,197,94,.2),rgba(34,197,94,.1));border-radius:4px;"></div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;">
+            <div style="font-size:11px;color:var(--text3);">Clicks</div>
+            <div style="font-size:24px;font-weight:800;margin:4px 0;">1,145</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;">
+            <div style="font-size:11px;color:var(--text3);">Visitas</div>
+            <div style="font-size:24px;font-weight:800;margin:4px 0;">18,501</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- What you'll explore -->
+  <h3 style="font-size:22px;font-weight:800;margin:40px 0 20px;">Que Vas a Explorar</h3>
+  <div class="grid grid-3" style="text-align:left;margin-bottom:40px;">
+    <div class="card">
+      <div style="font-size:24px;margin-bottom:10px;">📊</div>
+      <h4 style="font-size:14px;font-weight:700;margin-bottom:6px;">Analytics</h4>
+      <p style="font-size:13px;color:var(--text2);">Dashboard con 4 metricas principales, graficos temporales y tasas de conversion del funnel completo.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:24px;margin-bottom:10px;">💰</div>
+      <h4 style="font-size:14px;font-weight:700;margin-bottom:6px;">Conversiones</h4>
+      <p style="font-size:13px;color:var(--text2);">Lista de comprobantes detectados con monto, banco, cuenta y estado del evento CAPI. Clickea para ver detalles.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:24px;margin-bottom:10px;">👥</div>
+      <h4 style="font-size:14px;font-weight:700;margin-bottom:6px;">Agenda</h4>
+      <p style="font-size:13px;color:var(--text2);">Todos los contactos con su etapa (Clic → Chat → Conversion). Exportable a Excel.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:24px;margin-bottom:10px;">📄</div>
+      <h4 style="font-size:14px;font-weight:700;margin-bottom:6px;">Paginas</h4>
+      <p style="font-size:13px;color:var(--text2);">Tus landing pages con metricas individuales. Clickea para abrir el editor con Settings, Pixel, etc.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:24px;margin-bottom:10px;">📱</div>
+      <h4 style="font-size:14px;font-weight:700;margin-bottom:6px;">Lineas</h4>
+      <p style="font-size:13px;color:var(--text2);">Tarjetas de cada linea WhatsApp con estado, creditos restantes y acciones. Agregar dias, QR publico.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:24px;margin-bottom:10px;">⚙️</div>
+      <h4 style="font-size:14px;font-weight:700;margin-bottom:6px;">Configuracion</h4>
+      <p style="font-size:13px;color:var(--text2);">Eventos CAPI (on/off por plataforma), roles de usuario personalizables y notificaciones por email.</p>
+    </div>
+  </div>
+
+  <!-- CTA buttons -->
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;">
+    <button class="btn btn-g btn-lg" onclick="openSimulator(true)" style="box-shadow:0 4px 30px rgba(34,197,94,.3);">📖 Tour Guiado <span style="font-size:12px;opacity:.8;margin-left:4px;">— te explico cada seccion</span></button>
+    <button class="btn btn-s btn-lg" onclick="openSimulator(false)">🖱️ Explorar Solo</button>
+  </div>
+  <p style="font-size:13px;color:var(--text3);">💡 El tour guiado recorre las 6 secciones con explicaciones. Podes salir en cualquier momento.</p>
+</div>
+
+<!-- Transition to kickoff -->
+<div class="phase-transition">
+  <h2>Ya viste el panel. Ahora configura el tuyo.</h2>
+  <p>Guia paso a paso para dejar tu operacion lista desde cero.</p>
+  <button class="btn btn-p btn-lg" onclick="goPhase('kickoff')">📋 Ir a la Guia de Kickoff →</button>
+</div>
+</div>
+
+<!-- ========== PHASE 4: KICKOFF ========== -->
+<div class="phase" id="phase-kickoff">
+<div class="section" style="padding-top:100px;">
+  <span class="section-badge badge-green">GUIA DE KICKOFF</span>
+  <h2 style="font-size:40px;">Configurar Convertix Paso a Paso</h2>
+  <p>Sigue esta guia para dejar tu operacion lista desde cero. Cada paso es necesario para que el sistema funcione de punta a punta.</p>
+</div>
+
+<!-- PASO 1 -->
+<div class="section" style="padding-top:0;">
+  <h3 style="font-size:22px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:12px;"><span style="background:var(--accent);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;">1</span> Crear Cuenta y Proyecto</h3>
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <div class="step-card expanded" onclick="toggleStep(this)"><div class="step-num">1</div><div style="flex:1;"><h4>Registrarse</h4><p>Ingresa a <strong>convertixapp.com/signup</strong>. Coloca tu numero de WhatsApp para recibir notificaciones en tiempo real cuando algo cambie con tus lineas.</p><div class="step-detail"><div class="info-box info-blue"><span class="ib-icon">💡</span><div>Una vez enviado el formulario seras redirigido al login. Ingresa con los datos que usaste al registrarte.</div></div></div></div></div>
+    <div class="step-card" onclick="toggleStep(this)"><div class="step-num">2</div><div style="flex:1;"><h4>Crear Proyecto</h4><p>Clic en <strong>"Crear Proyecto"</strong> arriba a la derecha. Si trabajas con clientes, crea un proyecto por cliente. Si es para tu propia empresa, con uno alcanza.</p></div></div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- PASO 2 -->
+<div class="section">
+  <h3 style="font-size:22px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:12px;"><span style="background:var(--accent);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;">2</span> Crear y Editar tu Landing Page</h3>
+  <p style="font-size:15px;color:var(--text2);margin-bottom:20px;"><strong style="color:#fff;">Paginas → Crear pagina</strong>. Recomendamos la opcion <strong style="color:var(--green);">HTML + Chat IA</strong>:</p>
+  <div class="grid grid-2" style="margin-bottom:24px;">
+    <div class="card" style="border:2px solid var(--green);position:relative;">
+      <div style="position:absolute;top:0;right:0;background:var(--green);color:#fff;padding:3px 12px;border-radius:0 0 0 8px;font-size:10px;font-weight:700;">RECOMENDADA</div>
+      <div style="font-size:28px;margin-bottom:10px;">🤖</div>
+      <h4 style="font-size:15px;font-weight:700;margin-bottom:6px;">HTML + Chat IA</h4>
+      <p style="font-size:13px;color:var(--text2);line-height:1.6;">La mas potente. Pedile a la IA que genere la pagina con un prompt, o <strong style="color:#fff;">copia y pega codigos de disenos probados</strong>. Resultado profesional, 100% personalizable.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:28px;margin-bottom:10px;">🎨</div>
+      <h4 style="font-size:15px;font-weight:700;margin-bottom:6px;">Visual (Drag & Drop)</h4>
+      <p style="font-size:13px;color:var(--text2);line-height:1.6;">Basica, sin codigo. Util para paginas simples pero muy limitada en personalizacion y conversion.</p>
+    </div>
+  </div>
+  <div style="background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(34,197,94,.08));border:1px solid var(--accent);border-radius:14px;padding:24px;text-align:center;margin-bottom:24px;">
+    <h4 style="font-size:16px;font-weight:800;margin-bottom:8px;">📁 Codigos HTML Listos para Copiar</h4>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:14px;">Disenos probados en campanas reales con alta conversion. Pegas el codigo, cambias textos y listo.</p>
+    <a href="https://drive.google.com/drive/folders/1bdU5-EnLjyhay-l7JeUGzIA7ZAzf419D" target="_blank" class="btn btn-p" style="font-size:14px;">📋 Ver Disenos en Google Drive →</a>
+  </div>
+  <h4 style="font-size:18px;font-weight:700;margin:32px 0 16px;">Settings de la Pagina (aplica a todos los tipos)</h4>
+  <div class="demo-box" style="margin-bottom:12px;"><div class="demo-header"><div class="dd r"></div><div class="dd y"></div><div class="dd g"></div><span>Ruta + Mensaje + {ref} + Auto-redirect</span></div>
+    <div class="demo-body"><div style="display:flex;gap:20px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:260px;">
+        <label style="font-size:12px;font-weight:600;color:var(--text2);">Ruta de la pagina</label>
+        <div style="display:flex;align-items:center;gap:0;margin-top:6px;"><span style="background:var(--bg3);padding:9px 12px;border:1px solid var(--border);border-right:none;border-radius:8px 0 0 8px;font-size:13px;color:var(--text3);">convertixapp.com/</span><input type="text" value="mi-oferta" style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:0 8px 8px 0;padding:9px 12px;color:var(--text);font-size:13px;font-family:inherit;outline:none;"></div>
+        <div style="font-size:11px;color:var(--text3);margin-top:4px;">Si da error, la ruta ya esta tomada. Para copiar URL: Paginas → (...) → "Visitar".</div>
+        <div style="margin-top:16px;"><label style="font-size:12px;font-weight:600;color:var(--text2);">Mensaje de WhatsApp</label><textarea style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:13px;font-family:inherit;outline:none;min-height:60px;resize:vertical;margin-top:6px;">Hola! Quiero la promo. Codigo: {ref}</textarea><div style="font-size:11px;margin-top:6px;color:var(--orange);font-weight:600;">⚠️ NUNCA borres {ref} — vincula cada lead con su anuncio</div></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;"><span style="font-size:13px;font-weight:600;">Auto-redirect</span><div class="tgl" onclick="this.classList.toggle('on')" style="margin-left:auto;"><div class="tk"></div></div><span style="font-size:11px;color:var(--red);font-weight:600;">No recomendado</span></div>
+      </div>
+      <div style="flex:1;min-width:260px;font-size:13px;color:var(--text2);line-height:1.7;">
+        <strong style="color:var(--text);">Ruta:</strong> La URL donde vive tu landing. Es lo que pegas como destino en Meta/TikTok.<br><br>
+        <strong style="color:var(--text);">{ref}:</strong> Cuando el visitante hace clic, se reemplaza por un <strong style="color:#fff;">codigo unico de 9 digitos</strong> (ej: 847293615). Ese codigo viaja en el mensaje de WhatsApp y permite vincular: que anuncio vio → que boton clickeo → si mando comprobante.<br><br>
+        <strong style="color:var(--green);">✅</strong> "Mi codigo: {ref}" — natural<br>
+        <strong style="color:var(--green);">✅</strong> "Bono #{ref}" — integrado<br>
+        <strong style="color:var(--red);">❌</strong> "Hola {ref}" — el cliente ve un numero suelto y lo borra<br><br>
+        <div class="info-box info-red" style="margin:8px 0 0;font-size:12px;"><span class="ib-icon">⚠️</span><div><strong>Auto-redirect:</strong> No recomendamos activarlo. Puede generar problemas de funcionamiento. Mejor dejar que el usuario haga clic en el boton.</div></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- PASO 3 -->
+<div class="section">
+  <h3 style="font-size:22px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:12px;"><span style="background:var(--accent);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;">3</span> Configurar Meta Pixel (CAPI)</h3>
+  <p style="font-size:15px;color:var(--text2);margin-bottom:20px;">En <strong style="color:#fff;">Settings</strong> de cada landing page. Esto permite que Convertix envie eventos de compra a Meta.</p>
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <div class="step-card expanded" onclick="toggleStep(this)"><div class="step-num">A</div><div style="flex:1;"><h4>Obtener Pixel ID</h4><p><strong>business.facebook.com/settings</strong> → tu Business Manager → "Origenes de datos" → "Conjuntos de datos y pixeles" → copia el numero largo debajo del nombre.</p><div class="step-detail"><div style="background:var(--bg3);border-radius:8px;padding:12px;border-left:3px solid var(--accent);"><div style="font-size:13px;font-weight:600;">Mi Pixel de Ventas</div><div style="font-size:12px;color:var(--accent2);font-family:monospace;margin-top:2px;">482938271649283 ← <span style="color:var(--green);font-weight:700;">este es tu Pixel ID</span></div></div><div style="font-size:12px;color:var(--text3);margin-top:8px;">Si no tenes pixel, crea uno nuevo desde ese mismo apartado con "Agregar".</div></div></div></div>
+    <div class="step-card" onclick="toggleStep(this)"><div class="step-num">B</div><div style="flex:1;"><h4>Generar Token de Acceso</h4><p><strong>business.facebook.com/events_manager2</strong> → <span style="color:var(--orange);">verifica que la cuenta publicitaria sea la correcta (arriba a la derecha)</span> → "Origenes de datos" → tu pixel → "Configuracion" → "Configurar integracion directa" → "Dataset Quality API (Recommended)" → "Generar token de acceso".</p><div class="step-detail"><div class="info-box info-red"><span class="ib-icon">⚠️</span><div><strong>El token solo se puede ver UNA vez.</strong> Copialo inmediatamente y pegalo en Convertix. Si lo perdes, tenes que generar uno nuevo. No necesitas instalar ningun codigo de pixel en tu pagina — Convertix envia todo por API server-side.</div></div></div></div></div>
+  </div>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:16px;">
+    <h4 style="font-size:14px;font-weight:700;margin-bottom:10px;">Eventos que envia Convertix a Meta</h4>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;">
+      <div style="background:var(--bg3);padding:10px;border-radius:8px;border-left:3px solid var(--text3);font-size:12px;"><strong>PageView</strong><div style="color:var(--text3);margin-top:2px;">Visita a landing</div></div>
+      <div style="background:var(--bg3);padding:10px;border-radius:8px;border-left:3px solid var(--accent);font-size:12px;"><strong>Click</strong><div style="color:var(--text3);margin-top:2px;">Clic en boton</div></div>
+      <div style="background:var(--bg3);padding:10px;border-radius:8px;border-left:3px solid var(--teal);font-size:12px;"><strong>Contact</strong><div style="color:var(--text3);margin-top:2px;">Primer mensaje</div></div>
+      <div style="background:var(--bg3);padding:10px;border-radius:8px;border-left:3px solid var(--green);font-size:12px;"><strong style="color:var(--green);">Purchase</strong><div style="color:var(--green);margin-top:2px;">Comprobante = venta</div></div>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- PASO 4 -->
+<div class="section">
+  <h3 style="font-size:22px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:12px;"><span style="background:var(--accent);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;">4</span> Conectar Lineas de WhatsApp</h3>
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <div class="step-card expanded" onclick="toggleStep(this)"><div class="step-num">1</div><div style="flex:1;"><h4>Crear linea</h4><p><strong>Integraciones → Agregar linea</strong>. Ingresa el numero de telefono y el nombre del agente asignado.</p></div></div>
+    <div class="step-card" onclick="toggleStep(this)"><div class="step-num">2</div><div style="flex:1;"><h4>Comprar creditos y activar</h4><p>Cada credito cuesta <strong>$5 USD</strong> y mantiene 1 linea activa durante 24 horas. Compra minima: <strong>15 creditos ($75 USD)</strong>. Asignalos desde Integraciones → "Activar integracion".</p><div class="step-detail"><div style="background:var(--bg3);border-radius:10px;padding:16px;margin-top:8px;"><div style="font-size:13px;font-weight:600;margin-bottom:8px;">Ejemplos de uso:</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:12px;color:var(--text2);"><div style="background:var(--bg);padding:10px;border-radius:6px;">1 linea x 15 dias<br><strong style="color:var(--text);">15 creditos = $75</strong></div><div style="background:var(--bg);padding:10px;border-radius:6px;">2 lineas x 10 dias<br><strong style="color:var(--text);">20 creditos = $100</strong></div><div style="background:var(--bg);padding:10px;border-radius:6px;">3 lineas x 7 dias<br><strong style="color:var(--text);">21 creditos = $105</strong></div></div></div><div class="info-box info-blue" style="margin-top:12px;"><span class="ib-icon">💡</span><div>Si eliminas una linea, los creditos no usados se devuelven automaticamente (podes perder el credito del dia actual). Las transferencias entre cuentas son gratuitas e irreversibles.</div></div></div></div></div>
+    <div class="step-card" onclick="toggleStep(this)"><div class="step-num">3</div><div style="flex:1;"><h4>Escanear QR</h4><p>"Activar integracion" → se genera un QR → WhatsApp Business en tu celular → Dispositivos vinculados → Escanear QR. La linea pasa a estado <strong>Activo</strong>.</p><div class="step-detail"><div class="info-box info-blue"><span class="ib-icon">💡</span><div>Podes generar un <strong>link publico de QR</strong> para que tus empleados escaneen sin necesitar acceso a tu cuenta de Convertix.</div></div></div></div></div>
+  </div>
+  <div class="info-box info-orange" style="margin-top:16px;"><span class="ib-icon">⚠️</span><div><strong>Warm-up obligatorio para numeros nuevos:</strong><br>• Dia 1: 5-10 mensajes a contactos reales, sin links, con datos moviles (no WiFi)<br>• Dia 2: 20-30 mensajes, maximo 1 link por conversacion<br>• Dia 3: ya podes conectar a campanas<br>Saltarse esto aumenta mucho el riesgo de baneo.</div></div>
+</div>
+<div class="divider"></div>
+
+<!-- ===== COMPRAR CREDITOS — CTA PRINCIPAL ===== -->
+<div class="section" style="text-align:center;">
+  <div style="background:linear-gradient(135deg,rgba(34,197,94,.08),rgba(99,102,241,.08));border:2px solid var(--green);border-radius:20px;padding:48px 40px;max-width:800px;margin:0 auto;">
+    <div style="font-size:48px;margin-bottom:16px;">💎</div>
+    <h2 style="font-size:32px;font-weight:900;margin-bottom:8px;">Comprar Creditos</h2>
+    <p style="font-size:17px;color:var(--text2);margin-bottom:24px;max-width:550px;margin-left:auto;margin-right:auto;">Cada credito cuesta <strong style="color:#fff;">$5 USD</strong> y mantiene 1 linea activa por 24hs.<br>Compra minima: 15 creditos ($75 USD).</p>
+    <div class="grid grid-3" style="margin-bottom:28px;text-align:center;max-width:600px;margin-left:auto;margin-right:auto;">
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;"><div style="font-size:28px;margin-bottom:6px;">💳</div><div style="font-size:14px;font-weight:700;">Tarjeta</div><div style="font-size:12px;color:var(--text3);margin-top:4px;">Credito / Debito<br>Directo en el panel</div></div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;"><div style="font-size:28px;margin-bottom:6px;">🏦</div><div style="font-size:14px;font-weight:700;">Transferencia</div><div style="font-size:12px;color:var(--text3);margin-top:4px;">Bancaria<br>Contactar por WhatsApp</div></div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;"><div style="font-size:28px;margin-bottom:6px;">₿</div><div style="font-size:14px;font-weight:700;">Cripto</div><div style="font-size:12px;color:var(--text3);margin-top:4px;">Bitcoin, USDT, etc.<br>Contactar por WhatsApp</div></div>
+    </div>
+    <a href="https://wa.link/3rhbuq" target="_blank" class="btn btn-g btn-lg" style="font-size:18px;padding:18px 48px;box-shadow:0 4px 30px rgba(34,197,94,.4);">💬 Comprar Creditos por WhatsApp</a>
+    <p style="font-size:13px;color:var(--text3);margin-top:16px;">Transferencia bancaria y cripto: contacta a Rodrigo por WhatsApp</p>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- PASO 5 -->
+<div class="section">
+  <h3 style="font-size:22px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:12px;"><span style="background:var(--accent);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;">5</span> Configurar Meta Ads</h3>
+  <p style="font-size:15px;color:var(--text2);margin-bottom:20px;">La configuracion de la campana en Meta es tan importante como la de Convertix. Una mala configuracion desperdicia todo el tracking.</p>
+  <div class="grid grid-2" style="margin-bottom:24px;">
+    <div style="background:var(--bg2);border:2px solid var(--green);border-radius:14px;padding:28px;position:relative;">
+      <div style="position:absolute;top:0;right:0;background:var(--green);color:#fff;padding:4px 16px;border-radius:0 0 0 10px;font-size:11px;font-weight:700;">RECOMENDADA</div>
+      <h4 style="font-size:18px;font-weight:800;margin-bottom:8px;color:var(--green);">🎯 Campana de Ventas</h4>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:12px;">Meta busca personas con historial de compra, no solo curiosos.</p>
+      <div style="background:var(--bg3);border-radius:10px;padding:16px;font-size:13px;color:var(--text2);line-height:2;">1. Objetivo: <strong style="color:#fff;">Ventas</strong><br>2. Evento: <strong style="color:#fff;">Purchase (Compra)</strong><br>3. URL destino: tu landing Convertix<br>4. Audiencia: <strong style="color:#fff;">Amplia (sin intereses)</strong><br>5. Crear <strong style="color:#fff;">3-5 creatividades</strong> distintas</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:28px;">
+      <h4 style="font-size:18px;font-weight:800;margin-bottom:8px;color:var(--accent2);">💬 Campana de Interaccion</h4>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:12px;">Mas volumen, menor costo. Para validar ofertas o llenar agenda rapido.</p>
+      <div style="background:var(--bg3);border-radius:10px;padding:16px;font-size:13px;color:var(--text2);line-height:2;">1. Objetivo: <strong style="color:#fff;">Interaccion</strong><br>2. Ubicacion: <strong style="color:#fff;">Sitio web</strong><br>3. Evento: <strong style="color:#fff;">Contact (Contactar)</strong><br>4. URL: tu landing Convertix<br>5. Audiencia: <strong style="color:#fff;">Amplia</strong></div>
+    </div>
+  </div>
+  <div class="info-box info-orange"><span class="ib-icon">⚠️</span><div><strong>Purchase aparece "inactivo" en Meta</strong> — es completamente normal. Todavia no recibio ningun dato. Seleccionalo igual y lanza la campana. Se activa automaticamente con el primer comprobante. Las metricas en Meta tardan hasta 24hs en reflejarse.</div></div>
+  <div class="info-box info-blue" style="margin-top:8px;"><span class="ib-icon">💡</span><div><strong>Audiencia amplia:</strong> NO restrinjas por intereses. Con la data de compras reales que envia Convertix, Meta aprende solo quienes son tus compradores. Si le pones restricciones, estas limitando al algoritmo. <strong>ROAS referencia:</strong> busca al menos 1x como punto de partida.</div></div>
+</div>
+<div class="divider"></div>
+
+<!-- METRICAS -->
+<div class="section">
+  <h3 style="font-size:22px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:12px;"><span style="background:var(--accent);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;">6</span> Metricas de Referencia</h3>
+  <p style="font-size:15px;color:var(--text2);margin-bottom:16px;">Numeros minimos que deberia tener una operacion saludable:</p>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+    <table style="width:100%;border-collapse:collapse;">
+      <thead><tr style="border-bottom:2px solid var(--border);"><th style="padding:14px 20px;text-align:left;font-size:13px;color:var(--text3);">Tasa</th><th style="padding:14px 20px;text-align:center;font-size:13px;color:var(--green);">Minimo</th><th style="padding:14px 20px;text-align:left;font-size:13px;color:var(--text3);">Si esta por debajo...</th></tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 20px;font-size:13px;">Visitas → Clicks</td><td style="padding:12px 20px;text-align:center;font-weight:700;color:var(--green);">50%</td><td style="padding:12px 20px;font-size:13px;color:var(--text2);">El diseno o copy de la landing no convence</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 20px;font-size:13px;">Clicks → Chats</td><td style="padding:12px 20px;text-align:center;font-weight:700;color:var(--green);">50%</td><td style="padding:12px 20px;font-size:13px;color:var(--text2);">Hay friccion entre el clic y la apertura de WhatsApp</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 20px;font-size:13px;">Chats → Conversiones</td><td style="padding:12px 20px;text-align:center;font-weight:700;color:var(--green);">50%</td><td style="padding:12px 20px;font-size:13px;color:var(--text2);">Equipo de ventas o la oferta tienen margen de mejora</td></tr>
+        <tr><td style="padding:12px 20px;font-size:13px;">Embudo completo</td><td style="padding:12px 20px;text-align:center;font-weight:700;color:var(--green);">10%</td><td style="padding:12px 20px;font-size:13px;color:var(--text2);">El embudo no esta funcionando de forma optima</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info-box info-blue" style="margin-top:12px;"><span class="ib-icon">💡</span><div>Usa el <strong>filtro de paginas</strong> en Analytics para comparar dos landings con la misma campana y ver cual convierte mejor. Ese es el A/B testing real.</div></div>
+</div>
+<div class="divider"></div>
+
+<!-- DIAGNOSTICO -->
+<div class="section">
+  <h3 style="font-size:22px;font-weight:800;margin-bottom:8px;">🔧 Errores Comunes y Diagnostico</h3>
+  <p style="font-size:15px;color:var(--text2);margin-bottom:20px;">Segui el arbol de diagnostico correspondiente al problema.</p>
+  <div class="diag-tree">
+    <details class="diag-item"><summary>❌ No me llegan conversiones</summary><div class="diag-content"><div class="diag-step"><strong>1.</strong> Verificar que el mensaje del cliente incluye el codigo {ref}. Si lo borro, Convertix no puede vincular el chat.</div><div class="diag-step"><strong>2.</strong> Verificar que la linea esta activa en Integraciones y tiene creditos disponibles.</div><div class="diag-step"><strong>3.</strong> Verificar que el comprobante llego al WhatsApp correcto (no a otro numero).</div><div class="diag-step"><strong>4.</strong> Verificar que el comprobante es legible. Imagenes borrosas o recortadas pueden no ser procesadas.</div></div></details>
+    <details class="diag-item"><summary>❌ El evento Purchase no aparece en Meta</summary><div class="diag-content"><div class="diag-step"><strong>1.</strong> Verificar que hay conversiones registradas en Convertix. Si no hay comprobantes, no hay eventos para enviar.</div><div class="diag-step"><strong>2.</strong> Verificar Pixel ID y Token de Acceso en Settings de la landing. Deben pertenecer al mismo Business Manager.</div><div class="diag-step"><strong>3.</strong> Esperar hasta 24 horas. Meta procesa eventos con delay.</div><div class="diag-step"><strong>4.</strong> Si el evento figura como "inactivo" en Meta, es normal si nunca hubo conversion real. Se activa solo.</div></div></details>
+    <details class="diag-item"><summary>❌ La linea se desconecto</summary><div class="diag-content"><div class="diag-step"><strong>1.</strong> Verificar que le quedan creditos. Sin creditos la linea no puede seguir activa.</div><div class="diag-step"><strong>2.</strong> Volver a escanear el QR. WhatsApp a veces cierra la sesion por actualizaciones.</div><div class="diag-step"><strong>3.</strong> Si el numero fue baneado por WhatsApp, no se puede reconectar. Crea una linea nueva.</div></div></details>
+    <details class="diag-item"><summary>❌ La URL de la landing da error en Meta Ads</summary><div class="diag-content"><div class="diag-step"><strong>1.</strong> Verificar URL exacta: Paginas → (...) → "Visitar" y copiar de la barra del navegador.</div><div class="diag-step"><strong>2.</strong> Verificar que la pagina esta publicada desde el editor.</div></div></details>
+    <details class="diag-item"><summary>❌ Mis metricas no coinciden con Meta</summary><div class="diag-content"><div class="diag-step"><strong>1.</strong> Meta tarda hasta 24hs en reflejar metricas. Espera antes de comparar.</div><div class="diag-step"><strong>2.</strong> Verifica Pixel ID y Token correctos.</div><div class="diag-step"><strong>3.</strong> Algunos leads pueden haber borrado el {ref}, en cuyo caso el evento no llega a Meta.</div></div></details>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- CHECKLIST -->
+<div class="section">
+  <h3 style="font-size:22px;font-weight:800;margin-bottom:16px;">✅ Checklist de Lanzamiento</h3>
+  <p style="font-size:15px;color:var(--text2);margin-bottom:20px;">Antes de lanzar tu primera campana, repasa esta lista. Cada paso es necesario.</p>
+  <ul class="checklist">
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>Cuenta creada con numero de WhatsApp<span class="cl-where">convertixapp.com/signup</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>Proyecto creado<span class="cl-where">Tablero → Crear Proyecto</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>Landing page creada y editada<span class="cl-where">Paginas → Crear pagina</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>Ruta configurada (URL unica)<span class="cl-where">Editor → Settings → Ruta</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>Mensaje de WhatsApp con {ref}<span class="cl-where">Editor → Settings → Mensaje</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>Pixel ID de Meta cargado<span class="cl-where">Editor → Settings → Meta Pixel</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>Token de Acceso de Meta cargado<span class="cl-where">Editor → Settings → Meta Pixel</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>Linea de WhatsApp creada y conectada<span class="cl-where">Integraciones → Agregar linea</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>Creditos activados (minimo 15)<span class="cl-where">Integraciones → Activar</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>QR escaneado y linea en estado Activo<span class="cl-where">Integraciones</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>Warm-up de 2-3 dias completado<span class="cl-where">Ver seccion de Lineas</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>URL copiada correctamente<span class="cl-where">Paginas → (...) → Visitar</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>Campana en Meta: Objetivo Ventas<span class="cl-where">Meta Ads Manager</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>Evento: Purchase (aunque diga inactivo)<span class="cl-where">Conjunto de anuncios</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>URL landing como destino del anuncio<span class="cl-where">Meta Ads → URL destino</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>Anuncio publicado y campana activa<span class="cl-where">Meta Ads Manager</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>Primera visita recibida en Analytics<span class="cl-where">Convertix → Analytics</span></li>
+    <li onclick="this.classList.toggle('done')"><span class="check">✓</span>Primer comprobante de prueba enviado<span class="cl-where">Conversiones → verificar</span></li>
+  </ul>
+  <div class="info-box info-green" style="margin-top:20px;"><span class="ib-icon">🎯</span><div><strong>Si todos los casilleros estan marcados, tu operacion esta lista para escalar.</strong> Guarda este checklist y usalo cada vez que lances una operacion nueva o conectes un cliente nuevo.</div></div>
+</div>
+<div class="divider"></div>
+
+<!-- FAQ COMPLETA -->
+<div class="section">
+  <h3 style="font-size:22px;font-weight:800;margin-bottom:20px;">❓ Preguntas Frecuentes</h3>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <details style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;"><summary style="padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;">Que tipo de WhatsApp puedo conectar?</summary><div style="padding:0 20px 16px;font-size:14px;color:var(--text2);line-height:1.7;">WhatsApp Business (lo mas comun), WhatsApp normal, Telegram, o la API de WhatsApp a traves de Kommo CRM. Lo mas sencillo para empezar es escanear el QR desde WhatsApp Business directamente en Convertix.</div></details>
+    <details style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;"><summary style="padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;">Que pasa si WhatsApp me banea un numero?</summary><div style="padding:0 20px 16px;font-size:14px;color:var(--text2);line-height:1.7;">Solo cambias el numero en el panel de Convertix. El anuncio en Meta sigue corriendo sin interrupcion, sin re-aprobacion ni perdida del historial de optimizacion. Los leads se redistribuyen entre las lineas activas.</div></details>
+    <details style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;"><summary style="padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;">Por que Purchase aparece como inactivo en Meta?</summary><div style="padding:0 20px 16px;font-size:14px;color:var(--text2);line-height:1.7;">Porque todavia no recibio ninguna conversion. Es completamente normal al inicio. Seleccionalo igual y lanza la campana. En cuanto Convertix detecte el primer comprobante, el evento se activa automaticamente.</div></details>
+    <details style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;"><summary style="padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;">Necesito instalar algun codigo de pixel en mi pagina?</summary><div style="padding:0 20px 16px;font-size:14px;color:var(--text2);line-height:1.7;">No. Convertix envia todos los eventos directamente por API de Conversiones server-side. No se ve afectado por bloqueadores de anuncios ni por las restricciones de iOS 14+.</div></details>
+    <details style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;"><summary style="padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;">El cliente borro el codigo {ref} del mensaje. Que pasa?</summary><div style="padding:0 20px 16px;font-size:14px;color:var(--text2);line-height:1.7;">Convertix pierde la trazabilidad de ese lead. No va a poder vincularse ni el chat ni el comprobante al anuncio de origen. Por eso es fundamental redactar el mensaje de forma que el codigo se sienta natural.</div></details>
+    <details style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;"><summary style="padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;">Puedo comparar el rendimiento de dos landings?</summary><div style="padding:0 20px 16px;font-size:14px;color:var(--text2);line-height:1.7;">Si. Crea paginas ilimitadas y usa el filtro de paginas en Analytics para comparar. Ideal para A/B testing con la misma campana apuntando a distintas landings.</div></details>
+    <details style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;"><summary style="padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;">Se pueden transferir creditos entre cuentas?</summary><div style="padding:0 20px 16px;font-size:14px;color:var(--text2);line-height:1.7;">Si, gratis pero irreversible. Si eliminas una linea, los creditos no usados se devuelven automaticamente (podes perder el del dia actual).</div></details>
+    <details style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;"><summary style="padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;">Cuanto tiempo tarda en activarse una linea nueva?</summary><div style="padding:0 20px 16px;font-size:14px;color:var(--text2);line-height:1.7;">El proceso completo toma menos de 2 minutos. Creas la linea, refrescas la pagina hasta que diga "Listo para generar QR", escaneas y pasa a Activo.</div></details>
+    <details style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;"><summary style="padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;">Se puede eliminar un comprobante falso?</summary><div style="padding:0 20px 16px;font-size:14px;color:var(--text2);line-height:1.7;">Si, desde la seccion Conversiones. Pero si el evento Purchase ya fue enviado a Meta, eliminarlo de Convertix no lo revoca del pixel. El evento ya esta registrado en Meta.</div></details>
+    <details style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;"><summary style="padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;">Mis metricas no coinciden con Meta. Que puede ser?</summary><div style="padding:0 20px 16px;font-size:14px;color:var(--text2);line-height:1.7;">Meta tarda hasta 24hs en reflejar metricas. Si hay diferencias grandes despues de ese plazo, verifica que Pixel ID y Token esten bien. Tambien puede ser que algunos leads borraron el {ref}.</div></details>
+    <details style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;"><summary style="padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;">Como personalizo los permisos de cada miembro?</summary><div style="padding:0 20px 16px;font-size:14px;color:var(--text2);line-height:1.7;">Configuracion → Miembros → Invitar. Una vez invitada la persona, podes elegir a que secciones puede acceder y con que nivel de permiso (sin acceso, lectura, escritura) para cada una.</div></details>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- GLOSARIO -->
+<div class="section">
+  <h3 style="font-size:22px;font-weight:800;margin-bottom:20px;">📖 Glosario de Terminos</h3>
+  <div style="display:flex;flex-direction:column;gap:6px;">
+    <details class="glossary-item"><summary><code style="background:var(--bg3);padding:2px 8px;border-radius:4px;font-size:13px;color:var(--accent2);">{ref}</code> Codigo de seguimiento</summary><div class="gl-def">Codigo de 9 digitos que Convertix genera para cada visitante. Viaja en el mensaje de WhatsApp y permite rastrear de que anuncio vino el lead y si compro.</div></details>
+    <details class="glossary-item"><summary>CAPI (API de Conversiones)</summary><div class="gl-def">Sistema de Meta para enviar eventos de conversion server-side, sin depender del pixel del navegador. Mas preciso, no afectado por bloqueadores ni iOS 14+.</div></details>
+    <details class="glossary-item"><summary>Purchase</summary><div class="gl-def">Evento que Convertix envia a Meta cuando la IA detecta un comprobante de pago. Le dice al algoritmo quien compro de verdad para buscar mas personas iguales.</div></details>
+    <details class="glossary-item"><summary>Sticky Routing</summary><div class="gl-def">El mismo visitante siempre es redirigido a la misma linea que le fue asignada la primera vez. Evita que varios agentes atiendan al mismo lead.</div></details>
+    <details class="glossary-item"><summary>Rotacion de lineas</summary><div class="gl-def">Sistema automatico que distribuye leads entre todas las lineas activas de forma equitativa. Si una cae, los leads van a las demas.</div></details>
+    <details class="glossary-item"><summary>Warm-up</summary><div class="gl-def">Periodo de calentamiento de 2-3 dias para numeros nuevos. Mensajes graduales para que WhatsApp no lo identifique como spam.</div></details>
+    <details class="glossary-item"><summary>ROAS</summary><div class="gl-def">Return On Ad Spend. Relacion entre ganancia y gasto publicitario. ROAS 1x = recuperas lo invertido. Referencia inicial en Convertix: al menos 1x.</div></details>
+    <details class="glossary-item"><summary>Credito</summary><div class="gl-def">Unidad de activacion de lineas. $5 USD = 1 linea activa durante 24 horas. Compra minima: 15 creditos ($75 USD).</div></details>
+    <details class="glossary-item"><summary>Embudo (funnel)</summary><div class="gl-def">Secuencia: Visita → Clic en boton → Chat → Conversion. Cada paso filtra y las tasas de conversion muestran donde se pierden leads.</div></details>
+    <details class="glossary-item"><summary>A/B Testing</summary><div class="gl-def">Comparar dos landings con la misma campana para ver cual convierte mejor. En Convertix: crear dos paginas y usar el filtro en Analytics.</div></details>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div style="text-align:center;padding:80px 40px;background:linear-gradient(180deg,var(--bg) 0%,rgba(34,197,94,.05) 50%,var(--bg) 100%);border-top:1px solid var(--border);">
+  <div style="font-size:48px;margin-bottom:16px;">🚀</div>
+  <h2 style="font-size:36px;font-weight:900;margin-bottom:12px;">Listo para Arrancar?</h2>
+  <p style="font-size:18px;color:var(--text2);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto;">Compra tus creditos, configura tu primera campana y empeza a recibir ventas reales trackeadas.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+    <a href="https://wa.link/3rhbuq" target="_blank" class="btn btn-g btn-lg" style="font-size:18px;box-shadow:0 4px 30px rgba(34,197,94,.4);">💬 Comprar Creditos por WhatsApp</a>
+    <a href="https://docs.convertixapp.com/" target="_blank" class="btn btn-s btn-lg">📖 Documentacion Completa</a>
+  </div>
+  <p style="font-size:13px;color:var(--text3);margin-top:20px;">Soporte disponible en <a href="https://docs.convertixapp.com/" target="_blank" style="color:var(--accent2);">docs.convertixapp.com</a></p>
+</div>
+</div>
+
+<!-- ========== SIMULATOR APP ========== -->
+<div id="simulatorApp">
+  <div class="tour-progress" id="tourBar"><div class="tp-fill" id="tourFill"></div></div>
+  <div class="sb">
+    <div class="sb-proj"><div class="sb-proj-name">Proyecto Demo <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:var(--text3);"><path d="M7 10l5 5 5-5z"/></svg></div></div>
+    <div class="sb-nav">
+      <div class="sb-sec"><div class="sb-sec-t">GESTION</div>
+        <div class="sb-item act" data-p="analytics" onclick="simGo('analytics',this)"><svg viewBox="0 0 24 24"><path d="M3 13h2v8H3zm4-4h2v12H7zm4-4h2v16h-2zm4 8h2v8h-2zm4-4h2v12h-2z"/></svg>Analytics</div>
+        <div class="sb-item" data-p="conv" onclick="simGo('conv',this)"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>Conversiones</div>
+        <div class="sb-item" data-p="agenda" onclick="simGo('agenda',this)"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Agenda</div></div>
+      <div class="sb-sec"><div class="sb-sec-t">HERRAMIENTAS</div>
+        <div class="sb-item" data-p="pags" onclick="simGo('pags',this)"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg>Paginas</div>
+        <div class="sb-item" data-p="lineas" onclick="simGo('lineas',this)"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Lineas</div></div>
+      <div class="sb-sec">
+        <div class="sb-item" data-p="config" onclick="simGo('config',this)"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1112 8.4a3.6 3.6 0 010 7.2z"/></svg>Configuracion</div></div>
+    </div>
+    <div class="sb-bottom"><div class="sb-cred"><svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:var(--text3);"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42z"/></svg>332 creditos<span style="margin-left:auto;width:20px;height:20px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--text3);cursor:pointer;">+</span></div></div>
+  </div>
+  <div class="sim-main">
+    <div class="topbar"><h1 id="simTitle">Analytics</h1><div class="topbar-r"><button class="tb" id="simFilterBtn">📄 Todas las paginas ▾</button><button class="tb" id="simDateBtn">📅 15 mar → 22 mar</button><button class="tb" onclick="closeSimulator()" style="margin-left:8px;">← Volver a Guia</button></div></div>
+    <div class="content" id="simContent">
+
+      <!-- Tour tip container (moves between panels) -->
+      <div id="simTourTip" style="position:relative;z-index:10;"></div>
+
+      <!-- ANALYTICS -->
+      <div class="panel active" id="sp-analytics">
+        <div class="sim-info-banner sib-blue"><span class="sib-icon">📊</span><div><strong>Analytics</strong> — Tu dashboard principal. Las 4 tarjetas muestran Conversiones (ventas + monto), Chats iniciados, Clicks al boton y Visitas. Usa los filtros de pagina y fecha arriba a la derecha para comparar landings (A/B testing). <strong>Clickea en cualquier tarjeta</strong> para ver que mide exactamente.</div></div>
+        <div class="ag r1" style="margin-bottom:16px;">
+          <div class="ac has-popup" onclick="this.querySelector('.metric-popup').classList.toggle('show')"><div class="ac-t">Conversiones</div><div style="display:flex;align-items:baseline;gap:10px;"><div class="ac-v" id="sv1">0</div><div class="ac-s" id="svs1"></div></div><div class="ac-d"><span class="dot" style="background:var(--accent);"></span> Mar 15, 2026 — Mar 22, 2026</div><div class="ac-ch"><canvas id="sc1"></canvas></div><div class="metric-popup">Cada vez que un cliente envia un comprobante de pago por WhatsApp, la IA lo detecta y se registra como conversion. El monto refleja la suma de todas las ventas del periodo. Este dato se envia a Meta como evento Purchase via CAPI.</div></div>
+          <div class="ac has-popup" onclick="this.querySelector('.metric-popup').classList.toggle('show')"><div class="ac-t">Chats</div><div class="ac-v" id="sv2">0</div><div class="ac-d"><span class="dot" style="background:var(--green);"></span> Mar 15, 2026 — Mar 22, 2026</div><div class="ac-ch"><canvas id="sc2"></canvas></div><div class="metric-popup">Cantidad de conversaciones efectivamente iniciadas. Se cuenta cuando el cliente envia al menos un mensaje con el codigo {ref}. Sin {ref} no se trackea.</div></div>
+        </div>
+        <div class="ag r2">
+          <div class="ac has-popup" onclick="this.querySelector('.metric-popup').classList.toggle('show')"><div class="ac-t">Clicks al boton</div><div class="ac-v" id="sv3">0</div><div class="ac-d"><span class="dot" style="background:var(--accent);"></span> Mar 15-22</div><div class="ac-ch"><canvas id="sc3"></canvas></div><div class="metric-popup">Numero de veces que un visitante hizo clic en el boton de WhatsApp. Se envia a Meta/TikTok como ClickButton. Con auto-redirect, el click se registra automaticamente a los 2 seg.</div></div>
+          <div class="ac has-popup" onclick="this.querySelector('.metric-popup').classList.toggle('show')"><div class="ac-t">Visitas de pagina</div><div class="ac-v" id="sv4">0</div><div class="ac-d"><span class="dot" style="background:var(--green);"></span> Mar 15-22</div><div class="ac-ch"><canvas id="sc4"></canvas></div><div class="metric-popup">Total de visitas (no unicas) a tu landing page. Si la misma persona visita 2 veces, cuenta como 2. Usa filtro de paginas para A/B testing.</div></div>
+          <div class="rc"><h3>Tasa de conversion <span style="float:right;font-size:12px;color:var(--text3);">%</span></h3>
+            <div class="rr"><span class="rl">Visitas → Clicks</span><span class="rv">6.19%</span></div>
+            <div class="rr hl"><span class="rl">Clicks → Chats</span><span class="rv">56.42%</span></div>
+            <div class="rr"><span class="rl">Chats → Conversiones</span><span class="rv">30.34%</span></div>
+            <div class="rr"><span class="rl">Visitas → Conversiones</span><span class="rv">1.06%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONVERSIONES -->
+      <div class="panel" id="sp-conv">
+        <div class="sim-info-banner sib-green"><span class="sib-icon">💰</span><div><strong>Conversiones</strong> — Cada comprobante que la IA detecta en WhatsApp aparece aqui. <strong>Clickea en cualquier conversion</strong> para ver: monto extraido, banco emisor, numero de cuenta, y si el evento Purchase ya fue enviado a Meta. Podes filtrar por fecha, buscar por nombre, y eliminar conversiones falsas (el evento ya enviado a Meta no se revoca).</div></div>
+        <div class="cv-search"><input placeholder="Busca por nombre, telefono o numero..."><button class="tb">📅 23 mar</button><button class="tb">Fecha</button></div>
+        <div style="display:flex;"><div class="cv-list" id="simCvList"></div><div class="cv-det" id="simCvDet" style="display:none;"><h3>Detalle de conversion</h3><div class="cd-img">🧾</div><div id="simCdR"></div></div></div>
+        <div style="font-size:12px;color:var(--text3);margin-top:12px;text-align:center;">Pagina 1 de 5 · Total: 196</div>
+      </div>
+
+      <!-- AGENDA -->
+      <div class="panel" id="sp-agenda">
+        <div class="sim-info-banner sib-purple"><span class="sib-icon">👥</span><div><strong>Agenda</strong> — Registro automatico de todos los contactos que enviaron al menos un mensaje a tus lineas. Cada uno muestra su etapa en el funnel (Clic → Chat → Conversion) y el monto si compro. El boton <strong>"Exportar"</strong> descarga un Excel con: Nombre, Telefono, Etapa, Monto y Fecha. Filtra solo contactos con conversiones.</div></div>
+        <div style="display:flex;gap:10px;margin-bottom:16px;align-items:center;">
+          <input placeholder="Busca por telefono, nombre..." style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 14px;color:var(--text);font-size:13px;outline:none;">
+          <button class="tb">📅 15-22 mar</button>
+          <button class="tb">💰 Monto</button>
+          <button class="tb" style="background:var(--accent-bg);color:var(--accent2);border-color:rgba(99,102,241,.3);">📥 Exportar</button>
+        </div>
+        <table class="ag-tbl" id="simAgTbl"></table>
+      </div>
+
+      <!-- PAGINAS -->
+      <div class="panel" id="sp-pags">
+        <div class="sim-info-banner sib-orange"><span class="sib-icon">📄</span><div><strong>Paginas</strong> — Tus landing pages con metricas de cada una: visitas, clics y ventas. <strong>Clickea en cualquier pagina</strong> para abrir el editor. En la pestana Settings configuras la URL, mensaje con {ref}, auto-redirect, Meta Pixel y TikTok Pixel. Podes crear paginas ilimitadas para A/B testing.</div></div>
+        <div style="margin-bottom:16px;"><button class="btn btn-p btn-sm" onclick="openSimEditor()">+ Crear pagina</button></div>
+        <div id="simPgList"></div>
+      </div>
+
+      <!-- LINEAS -->
+      <div class="panel" id="sp-lineas">
+        <div class="sim-info-banner" style="background:rgba(45,212,191,.06);border:1px solid rgba(45,212,191,.15);color:var(--teal);"><span class="sib-icon">📱</span><div><strong>Lineas / Integraciones</strong> — Cada tarjeta es una linea de WhatsApp conectada con su estado, dias restantes y metricas. Los botones permiten agregar dias (creditos), generar QR publico para empleados, y administrar la linea. La rotacion distribuye leads automaticamente entre todas las lineas activas. <strong>Sticky routing:</strong> mismo visitante = mismo agente.</div></div>
+        <div style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+          <div style="font-size:13px;color:var(--text2);">2 lineas activas · <span style="color:var(--green);">Rotacion ON</span></div>
+          <button class="btn btn-p btn-sm">+ Agregar linea</button>
+        </div>
+        <div class="ln-grid" id="simLnGrid"></div>
+      </div>
+
+      <!-- CONFIG — con 4 tabs como la app real -->
+      <div class="panel" id="sp-config">
+        <div class="sim-info-banner" style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.15);color:#f87171;"><span class="sib-icon">⚙️</span><div><strong>Configuracion</strong> — 4 secciones: General (nombre + atribucion CAPI), Miembros (roles personalizables), Notificaciones (alertas email) e Integraciones (Kommo CRM). <strong>Clickea en las tabs</strong> para navegar.</div></div>
+
+        <!-- Config tabs -->
+        <div style="display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:24px;">
+          <div class="cfg-tab active" onclick="cfgTab(this,'cfg-general')" style="padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;border-bottom:2px solid var(--text);color:var(--text);transition:.15s;">General</div>
+          <div class="cfg-tab" onclick="cfgTab(this,'cfg-miembros')" style="padding:10px 20px;font-size:14px;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:.15s;">Miembros</div>
+          <div class="cfg-tab" onclick="cfgTab(this,'cfg-notif')" style="padding:10px 20px;font-size:14px;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:.15s;">Notificaciones</div>
+          <div class="cfg-tab" onclick="cfgTab(this,'cfg-integ')" style="padding:10px 20px;font-size:14px;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:.15s;">Integraciones</div>
+        </div>
+
+        <!-- TAB: General -->
+        <div class="cfg-panel active" id="cfg-general">
+          <h3 style="font-size:20px;font-weight:700;margin-bottom:24px;">General</h3>
+          <!-- Nombre org -->
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:24px;">
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Nombre de la organizacion</div>
+            <div style="font-size:13px;color:var(--text3);margin-bottom:12px;">El nombre interno del equipo</div>
+            <input type="text" value="PROYECTO DEMO" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 16px;color:var(--text);font-size:14px;font-weight:600;width:100%;max-width:400px;outline:none;font-family:inherit;">
+          </div>
+          <!-- Atribucion -->
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:24px;">
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Atribucion de campanas</div>
+            <div style="font-size:13px;color:var(--text3);margin-bottom:20px;">Elige que eventos de los usuarios se envian a cada proveedor.</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+              <!-- Meta Ads -->
+              <div style="background:var(--bg2);border:1px solid rgba(59,130,246,.2);border-radius:12px;padding:20px;">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;"><span style="font-size:18px;">∞</span><strong style="font-size:15px;">Meta Ads</strong></div>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  <div><div style="display:flex;align-items:center;gap:8px;"><div style="width:18px;height:18px;background:#3b82f6;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;">✓</div><strong style="font-size:13px;">Vistas de pagina</strong></div><div style="font-size:12px;color:var(--text3);margin-left:26px;">Cuando un visitante visita una pagina</div></div>
+                  <div><div style="display:flex;align-items:center;gap:8px;"><div style="width:18px;height:18px;background:#3b82f6;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;">✓</div><strong style="font-size:13px;">Clicks en boton</strong></div><div style="font-size:12px;color:var(--text3);margin-left:26px;">Cuando un visitante hace click en un boton</div></div>
+                  <div><div style="display:flex;align-items:center;gap:8px;"><div style="width:18px;height:18px;background:#3b82f6;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;">✓</div><strong style="font-size:13px;">Inicio de conversaciones</strong></div><div style="font-size:12px;color:var(--text3);margin-left:26px;">Cuando se inicia una conversacion en WhatsApp</div></div>
+                  <div><div style="display:flex;align-items:center;gap:8px;"><div style="width:18px;height:18px;background:#3b82f6;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;">✓</div><strong style="font-size:13px;">Ventas</strong></div><div style="font-size:12px;color:var(--text3);margin-left:26px;">Cuando ocurra una venta en tu chat de WhatsApp</div></div>
+                </div>
+              </div>
+              <!-- TikTok Ads -->
+              <div style="background:var(--bg2);border:1px solid rgba(239,68,68,.2);border-radius:12px;padding:20px;">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;"><span style="font-size:18px;">🎵</span><strong style="font-size:15px;">TikTok Ads</strong></div>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  <div><div style="display:flex;align-items:center;gap:8px;"><div style="width:18px;height:18px;background:#ef4444;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;">✓</div><strong style="font-size:13px;">Vistas de pagina</strong></div><div style="font-size:12px;color:var(--text3);margin-left:26px;">Cuando un visitante visita una pagina</div></div>
+                  <div><div style="display:flex;align-items:center;gap:8px;"><div style="width:18px;height:18px;background:#ef4444;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;">✓</div><strong style="font-size:13px;">Clicks en boton</strong></div><div style="font-size:12px;color:var(--text3);margin-left:26px;">Cuando un visitante hace click en un boton</div></div>
+                  <div><div style="display:flex;align-items:center;gap:8px;"><div style="width:18px;height:18px;background:#ef4444;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;">✓</div><strong style="font-size:13px;">Inicio de conversaciones</strong></div><div style="font-size:12px;color:var(--text3);margin-left:26px;">Cuando se inicia una conversacion en WhatsApp</div></div>
+                  <div><div style="display:flex;align-items:center;gap:8px;"><div style="width:18px;height:18px;background:#ef4444;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;">✓</div><strong style="font-size:13px;">Ventas</strong></div><div style="font-size:12px;color:var(--text3);margin-left:26px;">Cuando ocurra una venta en tu chat de WhatsApp</div></div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:16px;"><button class="btn btn-p btn-sm">Guardar</button></div>
+          </div>
+        </div>
+
+        <!-- TAB: Miembros -->
+        <div class="cfg-panel" id="cfg-miembros" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+            <h3 style="font-size:20px;font-weight:700;">Miembros</h3>
+            <div style="display:flex;gap:8px;"><button class="tb" onclick="document.getElementById('cfgRolesModal').style.display=document.getElementById('cfgRolesModal').style.display==='block'?'none':'block'">⚙️ Roles</button><button class="tb" style="background:var(--accent-bg);color:var(--accent2);border-color:rgba(99,102,241,.3);">👤 Invitar</button></div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:14px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--text3);">E</div>
+            <div style="flex:1;"><div style="font-size:14px;font-weight:600;">Emanuel</div><div style="font-size:12px;color:var(--text3);">emanuelromerosu@gmail.com</div></div>
+            <span style="font-size:13px;color:var(--text2);">Admin</span>
+          </div>
+          <!-- Roles modal -->
+          <div id="cfgRolesModal" style="display:none;margin-top:20px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:24px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;"><span style="font-size:16px;">←</span><h4 style="font-size:16px;font-weight:700;">Crear nuevo rol</h4></div>
+            <div style="margin-bottom:16px;"><label style="font-size:12px;color:var(--text3);font-weight:600;">Nombre del rol</label><input type="text" placeholder="Ej: Editor, Visualizador, etc." style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:13px;outline:none;margin-top:6px;font-family:inherit;"></div>
+            <div style="font-size:13px;color:var(--text3);margin-bottom:12px;">Permisos</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px;"><strong style="font-size:13px;">Analytics</strong><div style="display:flex;gap:16px;margin-top:6px;font-size:12px;color:var(--text3);"><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-analytics"> × Sin acceso</label><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-analytics" checked> 👁 Lectura</label><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-analytics"> ✎ Escritura</label></div></div>
+              <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px;"><strong style="font-size:13px;">Ventas</strong><div style="display:flex;gap:16px;margin-top:6px;font-size:12px;color:var(--text3);"><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-ventas"> × Sin acceso</label><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-ventas" checked> 👁 Lectura</label><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-ventas"> ✎ Escritura</label></div></div>
+              <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px;"><strong style="font-size:13px;">Contactos</strong><div style="display:flex;gap:16px;margin-top:6px;font-size:12px;color:var(--text3);"><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-contactos"> × Sin acceso</label><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-contactos" checked> 👁 Lectura</label><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-contactos"> ✎ Escritura</label></div></div>
+              <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px;"><strong style="font-size:13px;">Lineas</strong><div style="display:flex;gap:16px;margin-top:6px;font-size:12px;color:var(--text3);"><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-lineas"> × Sin acceso</label><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-lineas" checked> 👁 Lectura</label><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-lineas"> ✎ Escritura</label></div></div>
+              <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px;"><strong style="font-size:13px;">Settings</strong><div style="display:flex;gap:16px;margin-top:6px;font-size:12px;color:var(--text3);"><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-settings"> × Sin acceso</label><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-settings" checked> 👁 Lectura</label><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-settings"> ✎ Escritura</label></div></div>
+              <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px;"><strong style="font-size:13px;">Paginas</strong><div style="display:flex;gap:16px;margin-top:6px;font-size:12px;color:var(--text3);"><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-pags"> × Sin acceso</label><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-pags" checked> 👁 Lectura</label><label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="perm-pags"> ✎ Escritura</label></div></div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:16px;"><button class="btn btn-s btn-sm" onclick="document.getElementById('cfgRolesModal').style.display='none'">Cancelar</button><button class="btn btn-p btn-sm">Crear rol</button></div>
+          </div>
+        </div>
+
+        <!-- TAB: Notificaciones -->
+        <div class="cfg-panel" id="cfg-notif" style="display:none;">
+          <h3 style="font-size:20px;font-weight:700;margin-bottom:24px;">Notificaciones</h3>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px;">
+              <div style="font-size:15px;font-weight:700;margin-bottom:4px;">QR listo para escanear</div>
+              <div style="font-size:13px;color:var(--text3);margin-bottom:12px;">Si una linea de WhatsApp se desconecta, notificarme por email cuando este disponible para escanear.</div>
+              <div style="display:flex;gap:8px;align-items:center;"><input type="email" placeholder="company@example.com" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-size:13px;outline:none;width:280px;font-family:inherit;"><button class="tb">Suscribir email</button></div>
+              <div style="font-size:12px;color:var(--text3);margin-top:8px;">No hay suscriptores para esta notificacion.</div>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px;">
+              <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Menos de 3 dias restantes en una linea</div>
+              <div style="font-size:13px;color:var(--text3);margin-bottom:12px;">Notificarme por email cuando falten 3 dias o menos restantes en una linea, para evitar interrupciones.</div>
+              <div style="display:flex;gap:8px;align-items:center;"><input type="email" placeholder="company@example.com" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-size:13px;outline:none;width:280px;font-family:inherit;"><button class="tb">Suscribir email</button></div>
+              <div style="font-size:12px;color:var(--text3);margin-top:8px;">No hay suscriptores para esta notificacion.</div>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px;">
+              <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Menos de 1 dia restante en una linea</div>
+              <div style="font-size:13px;color:var(--text3);margin-bottom:12px;">Notificarme por email cuando falte 1 dia o menos restantes en una linea, para evitar interrupciones.</div>
+              <div style="display:flex;gap:8px;align-items:center;"><input type="email" placeholder="company@example.com" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-size:13px;outline:none;width:280px;font-family:inherit;"><button class="tb">Suscribir email</button></div>
+              <div style="font-size:12px;color:var(--text3);margin-top:8px;">No hay suscriptores para esta notificacion.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: Integraciones -->
+        <div class="cfg-panel" id="cfg-integ" style="display:none;">
+          <h3 style="font-size:20px;font-weight:700;margin-bottom:24px;">Integraciones</h3>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;align-items:center;gap:16px;">
+            <div style="width:44px;height:44px;border-radius:10px;background:#5b21b6;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;">K</div>
+            <div style="flex:1;"><div style="font-size:15px;font-weight:700;">Kommo <span style="font-size:12px;color:var(--text3);font-weight:500;margin-left:6px;background:var(--bg3);padding:2px 8px;border-radius:4px;">Desconectado</span></div><div style="font-size:13px;color:var(--text3);margin-top:2px;">Conecta tu cuenta Kommo</div></div>
+            <button class="btn btn-s btn-sm">Conectar</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Editor -->
+<div class="ed-wrap" id="edWrap">
+  <div class="ed-top">
+    <button class="ed-back" onclick="closeSimEditor()">← Volver</button>
+    <span style="font-size:13px;color:var(--text3);">Editar pagina</span>
+    <div class="ed-tabs">
+      <div class="ed-tab act" onclick="edTab(this,'vis')">Visual</div>
+      <div class="ed-tab" onclick="edTab(this,'html')">HTML + IA</div>
+      <div class="ed-tab" onclick="edTab(this,'set')">Settings</div>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:8px;align-items:center;">
+      <span style="font-size:11px;color:var(--text3);">Desktop</span>
+      <span style="font-size:11px;color:var(--text3);">|</span>
+      <span style="font-size:11px;color:var(--text3);">Movil</span>
+      <button class="btn btn-p btn-sm" style="background:var(--green);margin-left:12px;">Publicar</button>
+    </div>
+  </div>
+  <!-- Floating tour tip for editor -->
+  <div id="edTourTip" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:400;max-width:700px;width:90%;pointer-events:auto;"></div>
+  <div class="ed-main">
+    <!-- TAB: Visual -->
+    <div class="ed-canvas" id="edCanvas"><div class="phone-mock"><div class="phone-scr"><div class="phone-notch"></div><div style="background:linear-gradient(135deg,#4a0080,#7c3aed,#3b0764);padding:40px 18px 24px;text-align:center;min-height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;"><div style="background:rgba(0,0,0,.25);padding:5px 12px;border-radius:8px;font-size:10px;color:rgba(255,255,255,.7);">⚡ Oferta especial</div><div style="font-size:20px;font-weight:800;color:#fbbf24;" contenteditable="true">20% En tu primera compra</div><button style="background:var(--green);color:#fff;padding:10px 28px;border-radius:20px;font-weight:700;font-size:13px;border:none;">💬 Contactanos</button><div style="font-size:11px;color:rgba(255,255,255,.6);">Aprovecha 👆</div></div></div></div></div>
+    <div class="ed-props" id="edProps"><h4 style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:700;margin-bottom:10px;">Propiedades</h4><div style="margin-bottom:14px;"><label style="font-size:11px;color:var(--text3);font-weight:600;display:block;margin-bottom:4px;">Fondo</label><input type="color" value="#4a0080" style="width:100%;height:32px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:2px;cursor:pointer;"></div><div style="margin-bottom:14px;"><label style="font-size:11px;color:var(--text3);font-weight:600;display:block;margin-bottom:4px;">Boton</label><input type="color" value="#22c55e" style="width:100%;height:32px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:2px;cursor:pointer;"></div></div>
+
+    <!-- TAB: HTML + IA -->
+    <div id="edHtml" style="display:none;flex:1;">
+      <div style="display:flex;height:100%;">
+        <!-- AI Chat -->
+        <div style="width:320px;border-right:1px solid var(--border);padding:16px;display:flex;flex-direction:column;background:var(--bg);">
+          <div style="font-size:14px;font-weight:700;margin-bottom:4px;">🤖 Asistente IA</div>
+          <p style="font-size:12px;color:var(--text3);line-height:1.5;margin-bottom:16px;">Describi que pagina queres y la IA la crea. Despues podes pedir ajustes.</p>
+          <div id="edAiChat" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div>
+          <div style="display:flex;gap:8px;">
+            <input id="edAiInput" type="text" placeholder="Ej: landing casino con bono $500..." onkeypress="if(event.key==='Enter')edAiSend()" style="flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:13px;font-family:inherit;outline:none;">
+            <button onclick="edAiSend()" style="background:var(--accent);border:none;color:#fff;width:40px;border-radius:8px;cursor:pointer;font-size:16px;">→</button>
+          </div>
+          <button onclick="edAiDemo()" style="margin-top:10px;background:var(--green);color:#fff;border:none;padding:10px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s;">🚀 Probar IA: Crear Casino Online</button>
+        </div>
+        <!-- Live preview -->
+        <div id="edAiPreview" style="flex:1;background:#111;display:flex;align-items:center;justify-content:center;overflow:auto;transition:all .8s;">
+          <div style="text-align:center;color:var(--text3);padding:40px;"><div style="font-size:48px;margin-bottom:16px;">🤖</div><p style="font-size:16px;">Escribe un prompt o clickea<br>"Probar IA" para ver la magia</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Settings -->
+    <div class="ed-settings" id="edSettings"><h3 style="font-size:16px;font-weight:700;margin-bottom:20px;">Settings</h3><div class="se-f"><label>Ruta de la pagina</label><div style="display:flex;align-items:center;gap:0;"><span style="background:var(--bg3);padding:9px 12px;border:1px solid var(--border);border-right:none;border-radius:8px 0 0 8px;font-size:13px;color:var(--text3);">convertixapp.com/</span><input value="casino-vip-bono" style="flex:1;max-width:300px;border-radius:0 8px 8px 0;"></div><div class="hint">Esta URL es la que pegas como destino en tu anuncio de Meta o TikTok. Para copiar: Paginas → (...) → "Visitar".</div></div><div class="se-f"><label>Mensaje de WhatsApp</label><textarea>Hola! Quiero info sobre la promo. Codigo: {ref}</textarea><div class="hint" style="color:var(--orange);">⚠️ NUNCA borrar {ref} — se transforma en codigo de 9 digitos que vincula el lead al anuncio. Si el cliente lo borra, se pierde el tracking completo.</div></div><div style="display:flex;align-items:center;gap:10px;margin:20px 0;padding:16px;background:var(--bg);border:1px solid var(--border);border-radius:10px;"><span style="font-size:14px;font-weight:600;">Redireccion Automatica</span><div class="tgl" onclick="this.classList.toggle('on')" style="margin-left:auto;"><div class="tk"></div></div><span style="font-size:11px;color:var(--red);font-weight:600;">No recomendado</span></div><div class="hint" style="margin-top:-12px;margin-bottom:20px;color:var(--red);">⚠️ No recomendamos activarlo — puede generar problemas de funcionamiento. Mejor dejar que el usuario haga clic en el boton.</div><div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);"><h4 style="font-size:15px;font-weight:700;margin-bottom:4px;">📊 Meta Pixel (CAPI)</h4><p style="font-size:12px;color:var(--text3);margin-bottom:14px;">Convertix envia PageView, Click, Contact y Purchase por API server-side. No necesitas instalar pixel.</p><div class="se-f"><label>Pixel ID</label><input placeholder="Ej: 482938271649283"><div class="hint">business.facebook.com/settings → Origenes de datos → Pixeles → copia el numero largo</div></div><div class="se-f"><label>Token de Acceso</label><input type="password" placeholder="EAABsbCS1ZAi8BAO..."><div class="hint" style="color:var(--red);">⚠️ Solo se puede ver UNA vez. Copialo inmediatamente al generarlo.</div></div></div><div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);"><h4 style="font-size:15px;font-weight:700;margin-bottom:4px;">🎵 TikTok Pixel (Events API)</h4><p style="font-size:12px;color:var(--text3);margin-bottom:14px;">ads.tiktok.com → Events Manager → Connect Data Source → Events API</p><div class="se-f"><label>Pixel Code</label><input placeholder="Codigo de pixel"></div><div class="se-f"><label>Access Token</label><input type="password" placeholder="Token de acceso"></div></div></div>
+  </div>
+</div>
+
+<script>
+function goPhase(id){if(id==='simulator'){document.querySelectorAll('.phase').forEach(p=>p.classList.remove('active'));document.getElementById('phase-simulator').classList.add('active');updateNav(id);window.scrollTo(0,0);return;}closeSimulator();document.querySelectorAll('.phase').forEach(p=>p.classList.remove('active'));document.getElementById('phase-'+id).classList.add('active');updateNav(id);window.scrollTo(0,0);if(id==='explainer')setTimeout(animFlow,400);if(id==='landing')animStats();}
+function updateNav(id){document.querySelectorAll('.nav-link').forEach(l=>{l.classList.toggle('active',l.dataset.phase===id);});}
+function animStats(){animStat('stat1',0,40,1200,'%');setTimeout(()=>animStat('stat2',0,10,1200,'x'),200);setTimeout(()=>animStat('stat3',0,100,1200,'%'),400);}
+function animStat(id,s,e,d,sfx){const el=document.getElementById(id);if(!el)return;const st=performance.now();(function u(now){const p=Math.min((now-st)/d,1);el.textContent=Math.round(s+(e-s)*(1-Math.pow(1-p,3)))+sfx;if(p<1)requestAnimationFrame(u);})(performance.now());}
+function loadVideo(){const c=document.getElementById('videoContainer');c.onclick=null;c.innerHTML='<div style="position:relative;padding-bottom:56.25%;height:0;"><iframe src="https://www.youtube.com/embed/M1blLe14i44?autoplay=1&rel=0" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe></div>';}
+// AI Chat Simulation
+function simAI(){const input=document.getElementById('aiInput');const val=input.value.trim();if(!val)return;const area=document.getElementById('aiChatArea');const um=document.createElement('div');um.className='ai-msg user';um.textContent=val;area.appendChild(um);input.value='';const responses={rojo:{msg:'✅ Fondo cambiado a rojo oscuro con degradado. El contraste queda perfecto.',bg:'linear-gradient(135deg,#7f1d1d,#dc2626,#450a0a)'},azul:{msg:'✅ Fondo azul profundo aplicado. Ideal para confianza.',bg:'linear-gradient(135deg,#1e1b4b,#3730a3,#312e81)'},negro:{msg:'✅ Fondo negro premium. Perfecto para marcas de lujo.',bg:'linear-gradient(135deg,#000,#1a1a1a,#111)'},verde:{msg:'✅ Fondo verde naturaleza. Frescura y energia.',bg:'linear-gradient(135deg,#064e3b,#059669,#065f46)'},contador:{msg:'✅ Agregue un contador regresivo de oferta limitada. Genera urgencia.',bg:null}};let resp={msg:'✅ Cambios aplicados! Revisa el preview.',bg:null};const vl=val.toLowerCase();for(const[k,v]of Object.entries(responses)){if(vl.includes(k)){resp=v;break;}}setTimeout(()=>{const bm=document.createElement('div');bm.className='ai-msg bot';bm.textContent=resp.msg;area.appendChild(bm);area.scrollTop=area.scrollHeight;if(resp.bg){const p=document.getElementById('aiPreview');p.style.background=resp.bg;p.querySelectorAll('h2,h3').forEach(e=>e.style.color='#fff');p.querySelectorAll('p').forEach(e=>e.style.color='rgba(255,255,255,.7)');}},800);area.scrollTop=area.scrollHeight;}
+// CAPI Timeline Animation
+function animCAPI(){['cs1','cs2','cs3','cs4'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.classList.remove('active');});['cs1','cs2','cs3','cs4'].forEach((id,i)=>{setTimeout(()=>{const el=document.getElementById(id);if(el){el.classList.add('active');if(i>0){const prev=document.getElementById(['cs1','cs2','cs3','cs4'][i-1]);}}},i*1000);});}
+function animFlow(){['afs1','afs2','afs3','afs4'].forEach((id,i)=>{setTimeout(()=>{const el=document.getElementById(id);if(el){el.classList.add('visible');setTimeout(()=>{el.classList.add('active');setTimeout(()=>el.classList.remove('active'),1200);},200);}const ar=['afa1','afa2','afa3'];if(ar[i])setTimeout(()=>document.getElementById(ar[i]).classList.add('visible'),300);},i*700);});}
+const flowObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){animFlow();flowObs.disconnect();}});},{threshold:.3});
+let ocrDone=false;
+function simOCR(){if(ocrDone)return;ocrDone=true;const btn=document.getElementById('ocrBtn');btn.disabled=true;btn.textContent='Enviando...';const chat=document.getElementById('ocrChat');
+setTimeout(()=>{const m=document.createElement('div');m.className='wa-m in';m.style.padding='6px';m.innerHTML='<div style="background:#162229;border-radius:6px;padding:16px;text-align:center;"><div style="font-size:36px;margin-bottom:6px;">🧾</div><div style="font-size:11px;color:#8696a0;">comprobante_pago.jpg</div></div><div class="wt" style="padding:4px 6px;">14:35</div>';chat.appendChild(m);
+const area=document.getElementById('ocrResultArea');
+setTimeout(()=>{area.innerHTML='<div class="ocr-step scanning vis"><h5>🔍 Imagen detectada</h5><p>Procesando comprobante...</p></div>';
+setTimeout(()=>{const s2=document.createElement('div');s2.className='ocr-step detected';s2.innerHTML='<h5>✅ Datos extraidos</h5><div class="ocr-data"><div><div class="od-label">Monto</div><div class="od-value" style="color:var(--green);">$5,000</div></div><div><div class="od-label">Banco</div><div class="od-value">BBVA</div></div><div><div class="od-label">Cuenta</div><div class="od-value">****4827</div></div><div><div class="od-label">Ref</div><div class="od-value" style="color:var(--accent2);">847293615</div></div></div>';area.appendChild(s2);setTimeout(()=>s2.classList.add('vis'),50);
+setTimeout(()=>{const s3=document.createElement('div');s3.className='ocr-step sent';s3.innerHTML='<h5>📡 Purchase enviado a Meta</h5><p>$5,000 MXN via CAPI. Meta busca compradores similares.</p>';area.appendChild(s3);setTimeout(()=>s3.classList.add('vis'),50);btn.textContent='✅ Completado';},1500);},1500);},800);},400);}
+function toggleStep(el){el.classList.toggle('expanded');}
+// Editor AI Chat
+function edAiSend(){const input=document.getElementById('edAiInput');const val=input.value.trim();if(!val)return;const chat=document.getElementById('edAiChat');const um=document.createElement('div');um.className='ai-msg user';um.textContent=val;chat.appendChild(um);input.value='';chat.scrollTop=chat.scrollHeight;setTimeout(()=>{const bm=document.createElement('div');bm.className='ai-msg bot';bm.textContent='✅ Cambios aplicados! Revisa el preview.';chat.appendChild(bm);chat.scrollTop=chat.scrollHeight;const vl=val.toLowerCase();const preview=document.getElementById('edAiPreview');if(vl.includes('rojo'))preview.style.background='linear-gradient(135deg,#7f1d1d,#dc2626,#450a0a)';else if(vl.includes('azul'))preview.style.background='linear-gradient(135deg,#1e1b4b,#3730a3)';else if(vl.includes('verde'))preview.style.background='linear-gradient(135deg,#064e3b,#059669)';},600);}
+function edAiDemo(){
+const chat=document.getElementById('edAiChat');const preview=document.getElementById('edAiPreview');
+chat.innerHTML='';
+// Step 1: User message
+const um=document.createElement('div');um.className='ai-msg user';um.textContent='Crea una landing para un casino online premium. Fondo oscuro con violeta y dorado. Titulo "Bono de $500 de Bienvenida". Iconos de juegos (poker, ruleta, slots, deportes). Boton verde grande "Reclamar mi Bono". Texto legal abajo. Todo responsive y moderno.';chat.appendChild(um);
+// Step 2: AI "thinking"
+setTimeout(()=>{
+const thinking=document.createElement('div');thinking.className='ai-msg bot';thinking.innerHTML='<span style="display:inline-block;animation:pulse 1s infinite;">⏳ Generando landing...</span>';chat.appendChild(thinking);chat.scrollTop=chat.scrollHeight;
+// Step 3: AI response + preview
+setTimeout(()=>{
+thinking.innerHTML='✅ Listo! Cree tu landing de casino con:<br>• Fondo degradado negro/violeta<br>• Titulo dorado "Bono de $500"<br>• 4 iconos de juegos populares<br>• Boton CTA verde "Reclamar mi Bono"<br>• Texto legal +18<br>• Optimizada para movil';
+// Update preview with casino landing
+preview.style.background='linear-gradient(135deg,#0a0014 0%,#1a0033 40%,#2d1b69 100%)';
+preview.innerHTML=`<div style="text-align:center;padding:40px 24px;max-width:420px;animation:fadeUp .6s ease;">
+<div style="font-size:11px;color:rgba(255,255,255,.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">★ Casino Premium ★</div>
+<div style="font-size:48px;margin-bottom:8px;">🎰</div>
+<h2 style="font-size:32px;font-weight:900;color:#fbbf24;margin-bottom:6px;text-shadow:0 2px 20px rgba(251,191,36,.3);">Bono de $500</h2>
+<h3 style="font-size:18px;font-weight:600;color:#d4a574;margin-bottom:20px;">de Bienvenida</h3>
+<div style="display:flex;gap:10px;justify-content:center;margin-bottom:24px;">
+<div style="width:52px;height:52px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;backdrop-filter:blur(10px);">🃏</div>
+<div style="width:52px;height:52px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;backdrop-filter:blur(10px);">🎲</div>
+<div style="width:52px;height:52px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;backdrop-filter:blur(10px);">🎰</div>
+<div style="width:52px;height:52px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;backdrop-filter:blur(10px);">⚽</div>
+</div>
+<p style="color:rgba(255,255,255,.6);font-size:15px;margin-bottom:24px;line-height:1.6;">Registrate ahora y recibi tu bono exclusivo.<br>Mas de 500 juegos disponibles.</p>
+<button style="background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;padding:16px 48px;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 4px 30px rgba(34,197,94,.4);letter-spacing:.5px;transition:.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">💬 Reclamar mi Bono</button>
+<p style="font-size:11px;color:rgba(255,255,255,.3);margin-top:16px;">+18 · Juega con responsabilidad · T&C aplican</p>
+</div>`;
+chat.scrollTop=chat.scrollHeight;
+// Step 4: Follow up suggestion
+setTimeout(()=>{const f=document.createElement('div');f.className='ai-msg bot';f.innerHTML='💡 <strong>Tip:</strong> Podes pedirme ajustes como "agrega un contador regresivo", "cambia el fondo a rojo", o "pon el titulo mas grande".';chat.appendChild(f);chat.scrollTop=chat.scrollHeight;},1500);
+},2000);
+},400);
+}
+function cfgTab(el,panelId){document.querySelectorAll('.cfg-tab').forEach(t=>{t.style.color='var(--text3)';t.style.borderBottomColor='transparent';t.classList.remove('active');});el.style.color='var(--text)';el.style.borderBottomColor='var(--text)';el.classList.add('active');document.querySelectorAll('.cfg-panel').forEach(p=>p.style.display='none');document.getElementById(panelId).style.display='block';}
+function openSimulator(tour){document.getElementById('simulatorApp').classList.add('vis');document.getElementById('mainNav').style.transform='translateY(-100%)';populateSim();animSim();if(tour)startTour();}
+function closeSimulator(){document.getElementById('simulatorApp').classList.remove('vis');document.getElementById('mainNav').style.transform='';}
+function simGo(p,el){document.querySelectorAll('#simulatorApp .panel').forEach(x=>x.classList.remove('active'));document.querySelectorAll('#simulatorApp .sb-item').forEach(x=>x.classList.remove('act'));document.getElementById('sp-'+p).classList.add('active');if(el)el.classList.add('act');const t={analytics:'Analytics',conv:'Conversiones',agenda:'Agenda',pags:'Paginas',lineas:'Integraciones',config:'Configuracion'};document.getElementById('simTitle').textContent=t[p]||p;if(p==='analytics')animSim();if(p==='conv')showSimCd(0);
+// Show/hide filter buttons based on panel
+const fb=document.getElementById('simFilterBtn'),db=document.getElementById('simDateBtn');
+if(fb)fb.style.display=(p==='analytics')?'':'none';
+if(db)db.style.display=(p==='analytics'||p==='agenda')?'':'none';}
+function animSim(){an('sv1',0,196,800);an('sv2',0,646,800);an('sv3',0,1145,800);an('sv4',0,18501,800);setTimeout(()=>{document.getElementById('svs1').textContent='$1.650.854';},400);drawC();}
+function an(id,s,e,d){const el=document.getElementById(id);if(!el)return;const st=performance.now();(function u(now){const p=Math.min((now-st)/d,1);el.textContent=Math.round(s+(e-s)*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(u);})(performance.now());}
+function drawC(){dl('sc1',[28,22,30,18,25,32,20,28],'#6366f1');dl('sc2',[80,65,90,60,85,95,70,88],'#2dd4bf');dl('sc3',[160,140,180,120,90,110,170,145],'#6366f1');dl('sc4',[2400,2200,2800,2000,2600,2900,2100,2500],'#2dd4bf');}
+function dl(id,d,c){const cv=document.getElementById(id);if(!cv)return;const ctx=cv.getContext('2d');const w=cv.parentElement.clientWidth;const h=cv.parentElement.clientHeight;cv.width=w*2;cv.height=h*2;ctx.scale(2,2);const mx=Math.max(...d)*1.2;ctx.beginPath();ctx.strokeStyle=c;ctx.lineWidth=2;ctx.lineJoin='round';d.forEach((v,i)=>{const x=i/(d.length-1)*w;const y=h-((v/mx)*h*.8+h*.1);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});ctx.stroke();ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,c.replace(')',',0.15)').replace('rgb','rgba'));g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fill();}
+function populateSim(){const cvd=[{a:'$5,000.00',n:'Carlos Lopez',d:'22 Mar, 14:35',b:'BBVA',ac:'****4827'},{a:'$1,000.00',n:'Maria Garcia',d:'22 Mar, 13:12',b:'Santander',ac:'****1293'},{a:'$1,000.00',n:'Roberto Hernandez',d:'22 Mar, 11:45',b:'HSBC',ac:'****8834'},{a:'$8,000.00',n:'Ana Martinez',d:'21 Mar, 18:22',b:'Banorte',ac:'****5521'},{a:'$500,000.00',n:'Luis Rodriguez',d:'21 Mar, 16:05',b:'BBVA',ac:'****7710'},{a:'$10,000.00',n:'Patricia Sanchez',d:'21 Mar, 14:33',b:'Santander',ac:'****3398'},{a:'$1,000.00',n:'Diego Morales',d:'20 Mar, 22:10',b:'HSBC',ac:'****9912'},{a:'$8,000,000.00',n:'Fernando Vega',d:'20 Mar, 19:45',b:'Galicia',ac:'****6643'}];window._scv=cvd;const cl=document.getElementById('simCvList');cl.innerHTML='';cvd.forEach((c,i)=>{const d=document.createElement('div');d.className='cv-item'+(i===0?' sel':'');d.onclick=()=>{document.querySelectorAll('#simCvList .cv-item').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');showSimCd(i);};d.innerHTML=`<span class="cv-amt">${c.a}</span><div class="cv-info"><div class="cv-nm">${c.n}</div><div class="cv-dt">${c.d}</div></div><span style="color:var(--text3);">›</span>`;cl.appendChild(d);});document.getElementById('simCvDet').style.display='block';showSimCd(0);
+document.getElementById('simAgTbl').innerHTML='<thead><tr><th>Nombre</th><th>Telefono</th><th>Etapa</th><th>Monto</th></tr></thead><tbody>'+[{n:'Carlos Lopez',p:'+52 55 9876 5432',s:'Conversion',sc:'stg-c',m:'$5,000'},{n:'Maria Garcia',p:'+52 33 1234 5678',s:'Conversion',sc:'stg-c',m:'$3,200'},{n:'Roberto Hernandez',p:'+52 81 9876 1234',s:'Conversion',sc:'stg-c',m:'$10,000'},{n:'Ana Martinez',p:'+52 55 4567 8901',s:'Conversion',sc:'stg-c',m:'$2,500'},{n:'Juan Perez',p:'+52 55 1111 3333',s:'Chat',sc:'stg-ch',m:'—'},{n:'Laura Flores',p:'+52 33 4444 5555',s:'Chat',sc:'stg-ch',m:'—'},{n:'Diego Morales',p:'+52 81 6666 7777',s:'Clic',sc:'stg-cl',m:'—'},{n:'Sofia Ramirez',p:'+52 55 8888 9999',s:'Conversion',sc:'stg-c',m:'$8,000'}].map(a=>`<tr><td style="font-weight:600;">${a.n}</td><td style="color:var(--text2);">${a.p}</td><td><span class="stg ${a.sc}">${a.s}</span></td><td style="color:${a.m!=='—'?'var(--green)':'var(--text3)'};font-weight:${a.m!=='—'?'700':'400'};">${a.m}</td></tr>`).join('')+'</tbody>';
+document.getElementById('simPgList').innerHTML=[{n:'Casino VIP - Bono $500',u:'/casino-vip-bono',v:'2,847',c:'1,916',s:'89',i:'🎰'},{n:'Slots Gratis - Promo',u:'/slots-gratis',v:'1,523',c:'987',s:'45',i:'🎲'},{n:'Deportivas - Liga MX',u:'/deportivas-promo',v:'956',c:'612',s:'28',i:'⚽'}].map(p=>`<div class="pg-item" onclick="openSimEditor()"><div class="pg-ic">${p.i}</div><div class="pg-info"><div class="pg-nm">${p.n}</div><div class="pg-url">${p.u}</div><div class="pg-stats"><span><strong>${p.v}</strong> visitas</span><span><strong>${p.c}</strong> clics</span><span><strong>${p.s}</strong> ventas</span></div></div><span style="color:var(--text3);">›</span></div>`).join('');
+document.getElementById('simLnGrid').innerHTML=[{n:'Linea 1',p:'+5491168827771',d:'25 dias restantes',leads:47,conv:12,agent:'Agente Maria'},{n:'Linea 2',p:'+5491168044692',d:'25 dias restantes',leads:43,conv:9,agent:'Agente Pedro'},{n:'Linea 3',p:'+5491144455566',d:'18 dias restantes',leads:38,conv:7,agent:'Agente Ana'}].map(l=>`<div class="ln-card"><div class="ln-top"><div><div class="ln-nm">${l.n} <span style="font-weight:400;color:var(--text2);font-size:13px;">${l.p}</span></div><div style="font-size:11px;color:var(--text3);margin-top:2px;">${l.agent}</div></div><span class="ln-badge ln-on">Activa</span></div><div style="font-size:13px;color:var(--text2);margin-bottom:6px;">${l.d}</div><div style="font-size:12px;display:flex;align-items:center;gap:6px;margin-bottom:4px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);"></span>Conectado</div><div style="display:flex;gap:12px;font-size:12px;color:var(--text3);margin-bottom:4px;"><span><strong style="color:var(--text2);">${l.leads}</strong> leads hoy</span><span><strong style="color:var(--green);">${l.conv}</strong> ventas</span></div><div class="ln-acts"><button class="ln-act">+ Dias</button><button class="ln-act">📱 QR</button><button class="ln-act">⋯</button></div></div>`).join('');}
+function showSimCd(i){const d=window._scv;if(!d||!d[i])return;document.getElementById('simCdR').innerHTML=`<div class="cd-row"><span class="cdl">Monto</span><span class="cdv" style="color:var(--green);">${d[i].a}</span></div><div class="cd-row"><span class="cdl">Cliente</span><span class="cdv">${d[i].n}</span></div><div class="cd-row"><span class="cdl">Banco</span><span class="cdv">${d[i].b}</span></div><div class="cd-row"><span class="cdl">Cuenta</span><span class="cdv">${d[i].ac}</span></div><div class="cd-row"><span class="cdl">Fecha</span><span class="cdv">${d[i].d}</span></div><div class="cd-row"><span class="cdl">CAPI</span><span class="cdv" style="color:var(--green);">✓ Enviado</span></div>`;}
+function openSimEditor(){document.getElementById('edWrap').classList.add('vis');}
+function closeSimEditor(){document.getElementById('edWrap').classList.remove('vis');document.getElementById('edTourTip').innerHTML='';}
+function edTab(el,t){document.querySelectorAll('.ed-tab').forEach(x=>x.classList.remove('act'));el.classList.add('act');document.getElementById('edCanvas').style.display=t==='vis'?'':'none';document.getElementById('edProps').style.display=t==='vis'?'':'none';document.getElementById('edHtml').style.display=t==='html'?'flex':'none';document.getElementById('edSettings').style.display=t==='set'?'block':'none';document.getElementById('edSettings').classList.toggle('vis',t==='set');}
+const tourSteps=[
+// === ANALYTICS (4 sub-steps) ===
+{panel:'analytics',title:'📊 Analytics — Vista General',msg:'Este es tu <strong>dashboard principal</strong>. Arriba tenes dos filtros: <strong>Paginas</strong> (para ver metricas de cada landing por separado, ideal para A/B testing) y <strong>Fechas</strong> (rango o dia especifico). Las 4 tarjetas muestran las metricas clave de tu operacion. Vamos a recorrer cada una.'},
+{panel:'analytics',title:'📊 Conversiones y Chats',msg:'<strong>Conversiones</strong> (arriba izq): cantidad de comprobantes de pago que la IA detecto + el monto total en pesos. Cada vez que un cliente manda un comprobante por WhatsApp, se suma aca. Este dato se envia a Meta como evento <strong>Purchase</strong>.<br><br><strong>Chats</strong> (arriba der): conversaciones efectivamente iniciadas. Se cuenta cuando el cliente envia al menos un mensaje con el codigo {ref}. Si borro el codigo, no se trackea.<br><br><strong>Clickea en cualquier tarjeta</strong> para ver una explicacion detallada de que mide.'},
+{panel:'analytics',title:'📊 Clicks, Visitas y Tasas de Conversion',msg:'<strong>Clicks al boton</strong>: cuantas veces alguien hizo clic en el boton de WhatsApp de tu landing (o se activo el auto-redirect).<br><br><strong>Visitas de pagina</strong>: cuantas veces se cargo tu landing (no usuarios unicos, si alguien entra 2 veces cuenta como 2).<br><br><strong>Tasas de Conversion</strong> (panel derecho): el funnel completo. Parametros minimos saludables:<br>• Visitas → Clicks: <strong>50%</strong> (si esta por debajo, la landing no convence)<br>• Clicks → Chats: <strong>50%</strong> (friccion pre-WhatsApp)<br>• Chats → Conversiones: <strong>50%</strong> (equipo de ventas u oferta)<br>• Embudo completo: <strong>10%</strong>'},
+// === CONVERSIONES (2 sub-steps) ===
+{panel:'conv',title:'💰 Conversiones — Lista de Comprobantes',msg:'Cada fila es un comprobante de pago que la IA detecto en WhatsApp. Ves el <strong>monto extraido</strong>, el <strong>nombre del cliente</strong> y la <strong>fecha</strong>.<br><br>Podes <strong>filtrar por fecha</strong>, <strong>buscar por nombre o telefono</strong>, y navegar entre paginas (196 conversiones en este ejemplo).<br><br><strong>Clickea en "Carlos Lopez"</strong> (la primera) para ver el detalle completo.'},
+{panel:'conv',title:'💰 Detalle de una Conversion',msg:'Al clickear una conversion ves todo el desglose:<br>• <strong>Monto</strong>: extraido automaticamente por la IA del comprobante<br>• <strong>Cliente</strong>: nombre y telefono<br>• <strong>Banco emisor</strong>: de donde salio la transferencia<br>• <strong>Cuenta destino</strong>: a que cuenta llego<br>• <strong>Fecha</strong>: cuando se proceso<br>• <strong>CAPI</strong>: si el evento Purchase ya fue enviado a Meta ✓<br><br>Si un comprobante es falso (prueba, error de IA), podes <strong>eliminarlo</strong> — pero el evento ya enviado a Meta no se revoca.'},
+// === AGENDA (1 step) ===
+{panel:'agenda',title:'👥 Agenda — Todos tus Contactos',msg:'Registro automatico de toda persona que envio al menos un mensaje a tus lineas. Cada contacto muestra:<br>• <strong>Nombre y telefono</strong><br>• <strong>Etapa del funnel</strong>: Clic (llego a la landing), Chat (envio mensaje), Conversion (envio comprobante)<br>• <strong>Monto</strong> si hubo compra<br><br>El boton <strong>"Exportar"</strong> descarga un Excel con: Nombre, Telefono, Etapa, Monto, Fecha. Podes filtrar solo contactos con conversion antes de exportar.'},
+// === PAGINAS (3 sub-steps) ===
+{panel:'pags',title:'📄 Paginas — Tus Landing Pages',msg:'Aca ves todas tus landing pages con <strong>metricas individuales</strong>: visitas, clics y ventas de cada una. Esto te permite <strong>comparar paginas</strong> y ver cual convierte mejor (A/B testing real).<br><br>Para <strong>crear una pagina nueva</strong>, clickea "+ Crear pagina". Hay 3 tipos:<br>• <strong>Visual (drag & drop)</strong>: sin codigo, editas titulo, logo, boton y colores<br>• <strong>HTML + Chat IA</strong>: la IA genera la pagina entera con un prompt<br>• <strong>Auto-redirect</strong>: redirige a WhatsApp en 2 seg sin clic<br><br><strong>Clickea en "Casino VIP"</strong> para abrir el editor.', action:function(){openSimEditor();}},
+{panel:'pags',title:'📄 Editor Visual',msg:'Estas en el editor. Arriba hay 3 tabs: <strong>Visual</strong> (drag & drop), <strong>HTML + IA</strong> (la mas potente) y <strong>Settings</strong> (configuracion). En Visual editas titulo, colores y boton desde el panel derecho. <strong>Siguiente →</strong> para ver la creacion con IA.', action:function(){openSimEditor();edTab(document.querySelectorAll('.ed-tab')[0],'vis');}},
+{panel:'pags',title:'🤖 HTML + Chat IA — Mira Como la IA Crea una Landing',msg:'La IA esta generando una landing de casino online en tiempo real. Observa como el chat procesa el prompt y el preview se construye automaticamente.<br><br>Despues de creada, podes pedir ajustes: "cambia el fondo a rojo", "agrega un contador regresivo", "pon el titulo mas grande", etc.', action:function(){openSimEditor();edTab(document.querySelectorAll('.ed-tab')[1],'html');setTimeout(()=>edAiDemo(),500);}},
+{panel:'pags',title:'⚙️ Settings — Configuracion de la Pagina',msg:'<strong>Ruta</strong>: URL de tu landing (la que pegas en Meta Ads). Copiar desde Paginas → (...) → "Visitar".<br><strong>Mensaje WhatsApp</strong>: incluye <code>{ref}</code> que se transforma en codigo de 9 digitos. <strong style="color:#ef4444;">NUNCA borrarlo.</strong><br><strong>Auto-redirect</strong>: <span style="color:#ef4444;">NO recomendado</span> — puede funcionar mal. Mejor dejar el boton.<br><strong>Meta Pixel + TikTok Pixel</strong>: pega ID y Token. Convertix envia eventos por CAPI server-side.', action:function(){openSimEditor();edTab(document.querySelectorAll('.ed-tab')[2],'set');}},
+// === LINEAS (2 sub-steps) ===
+{panel:'lineas',title:'📱 Lineas — Tus Numeros Conectados',msg:'Cada tarjeta es una linea de WhatsApp. Ves:<br>• <strong>Nombre + numero</strong> del agente asignado<br>• <strong>Dias restantes</strong> de creditos (1 credito = $5 USD = 24hs)<br>• <strong>Estado</strong>: conectado/desconectado<br>• <strong>Leads y ventas del dia</strong><br><br>Botones: <strong>+ Dias</strong> (comprar creditos), <strong>QR</strong> (link publico para que empleados escaneen), <strong>⋯</strong> (renombrar, eliminar, reconectar).'},
+{panel:'lineas',title:'📱 Rotacion + Warm-up',msg:'Cuando tenes varias lineas activas, la <strong>rotacion automatica</strong> distribuye leads equitativamente. Si una cae, las demas absorben los leads sin tocar el anuncio.<br><br><strong>Sticky routing</strong>: el mismo visitante siempre va al mismo agente — no hay cruces.<br><br><strong>Warm-up obligatorio para numeros nuevos:</strong><br>• Dia 1: 5-10 mensajes reales, sin links, datos moviles (no WiFi)<br>• Dia 2: 20-30 mensajes, max 1 link<br>• Dia 3: ya podes conectar a campanas<br>Saltarse esto = alto riesgo de baneo.'},
+// === CONFIG (4 sub-steps, one per tab) ===
+{panel:'config',title:'⚙️ General — Nombre + Atribucion',msg:'La tab <strong>General</strong> tiene dos secciones:<br><br><strong>Nombre de la organizacion</strong>: nombre interno del equipo/proyecto.<br><br><strong>Atribucion de campanas</strong>: elige que eventos enviar a cada plataforma. Hay 4 eventos (PageView, Click, Contact, Purchase) y dos proveedores (Meta Ads, TikTok Ads). Cada checkbox se activa/desactiva independientemente.<br><br><strong>Nunca desactives Purchase</strong> — es el evento que le dice a Meta quienes son tus compradores reales.', action:function(){cfgTab(document.querySelectorAll('.cfg-tab')[0],'cfg-general');}},
+{panel:'config',title:'⚙️ Miembros — Roles Personalizables',msg:'En <strong>Miembros</strong> invitas usuarios a tu proyecto. Clickea <strong>"Roles"</strong> para crear roles personalizados con permisos por seccion:<br><br>• <strong>Analytics</strong>: sin acceso / lectura / escritura<br>• <strong>Ventas</strong> (Conversiones): idem<br>• <strong>Contactos</strong> (Agenda): idem<br>• <strong>Lineas</strong>: idem<br>• <strong>Settings</strong>: idem<br>• <strong>Paginas</strong>: idem<br><br>Ejemplo: un agente que solo ve la Agenda de su linea. Un supervisor con Analytics de todo pero sin poder modificar configuracion.', action:function(){cfgTab(document.querySelectorAll('.cfg-tab')[1],'cfg-miembros');}},
+{panel:'config',title:'⚙️ Notificaciones — Alertas por Email',msg:'Configura alertas automaticas por email para:<br><br>• <strong>QR listo para escanear</strong>: si una linea se desconecta, te avisa cuando esta lista para re-escanear<br>• <strong>Creditos bajos (3 dias)</strong>: alerta cuando faltan 3 dias para que venza una linea<br>• <strong>Creditos muy bajos (1 dia)</strong>: alerta urgente, ultimo dia<br><br>Cada notificacion puede tener multiples suscriptores (emails).', action:function(){cfgTab(document.querySelectorAll('.cfg-tab')[2],'cfg-notif');}},
+{panel:'config',title:'⚙️ Integraciones — Kommo CRM',msg:'Si ya usas <strong>Kommo CRM</strong>, podes conectarlo para que:<br>• Los leads se creen automaticamente como contactos en Kommo<br>• El historial de conversaciones se sincronice<br>• Los montos de venta se actualicen en el pipeline<br><br>Requiere suscripcion paga de Kommo. No es obligatorio — el QR directo de Convertix ya incluye tracking, OCR y CAPI.<br><br><strong>Recomendacion:</strong> empeza con QR directo. Si necesitas CRM con pipeline, suma Kommo despues.', action:function(){cfgTab(document.querySelectorAll('.cfg-tab')[3],'cfg-integ');}}
+];
+let tourIdx=0;
+function startTour(){tourIdx=0;showTourStep();}
+function showTourStep(){
+if(tourIdx>=tourSteps.length){document.getElementById('tourFill').style.width='100%';const tip=document.getElementById('simTourTip');tip.innerHTML='<div style="background:var(--green-bg);border:1px solid rgba(34,197,94,.2);border-radius:12px;padding:24px;text-align:center;margin-bottom:16px;"><div style="font-size:36px;margin-bottom:10px;">🎉</div><div style="font-size:18px;font-weight:800;color:var(--green);margin-bottom:8px;">Tour Completado!</div><div style="font-size:14px;color:var(--text2);margin-bottom:20px;line-height:1.6;">Ya conoces todas las secciones del panel de Convertix.<br>Ahora podes seguir explorando o pasar al siguiente paso.</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;"><button class="btn btn-g" onclick="goPhase(\'kickoff\');closeSimulator();" style="font-size:14px;">📋 Ir a la Guia de Kickoff →</button><button class="btn btn-s" onclick="document.getElementById(\'simTourTip\').innerHTML=\'\';" style="font-size:14px;">🖱️ Seguir Explorando</button><button class="btn btn-s" onclick="closeSimulator();goPhase(\'landing\');" style="font-size:14px;">🏠 Volver al Inicio</button></div></div>';return;}
+const s=tourSteps[tourIdx];
+// Navigate to correct panel
+const item=document.querySelector(`#simulatorApp .sb-item[data-p="${s.panel}"]`);if(item)simGo(s.panel,item);
+// Close editor if not on a step that needs it open
+if(!s.action||s.panel!=='pags')closeSimEditor();
+// Execute action (open editor, switch config tab, etc.)
+if(s.action)s.action();
+// Update progress
+document.getElementById('tourFill').style.width=((tourIdx+1)/tourSteps.length*100)+'%';
+// Scroll content to top
+document.getElementById('simContent').scrollTop=0;
+// Render tooltip — in editor container if editor is open, otherwise in sim content
+const tipHTML=`<div class="tour-tip" style="margin:12px 0;"><div class="tip-step">Paso ${tourIdx+1} de ${tourSteps.length} — Recorrido guiado</div><h5>${s.title}</h5><p style="margin:0;line-height:1.7;">${s.msg}</p><div class="tip-btns">${tourIdx>0?'<button class="tip-btn" onclick="tourIdx--;showTourStep()">← Anterior</button>':''}<button class="tip-btn primary" onclick="tourIdx++;showTourStep()">${tourIdx<tourSteps.length-1?'Siguiente →':'✓ Finalizar tour'}</button><button class="tip-btn" onclick="document.getElementById(\'simTourTip\').innerHTML=\'\';document.getElementById(\'edTourTip\').innerHTML=\'\';document.getElementById(\'tourFill\').style.width=\'100%\';closeSimEditor();" style="opacity:.6;margin-left:auto;">Salir del tour</button></div></div>`;
+const edOpen=document.getElementById('edWrap').classList.contains('vis');
+document.getElementById('simTourTip').innerHTML=edOpen?'':tipHTML;
+document.getElementById('edTourTip').innerHTML=edOpen?tipHTML:'';
+}
+document.addEventListener('DOMContentLoaded',()=>{animStats();const f=document.getElementById('animFlow');if(f)flowObs.observe(f);});
+window.addEventListener('resize',()=>{if(document.getElementById('simulatorApp').classList.contains('vis'))drawC();});
+</script>
+</body>
+</html>
